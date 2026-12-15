@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEA GS Revision Mock (100 Q) | Karnataka e-Exam Test Series</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f6fb;color:#1c2333;line-height:1.55}
+header{background:#14365e;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header img{height:52px;width:52px;object-fit:contain;border-radius:8px;background:#fff}
+.brand{flex:1;min-width:200px}
+.brand h1{margin:0;font-size:18px;font-weight:600}
+.brand p{margin:2px 0 0;font-size:13px;opacity:.85}
+.tg{background:#229ED9;color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.bar{background:#fff;border-bottom:1px solid #dde3ee;padding:10px 18px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;position:sticky;top:80px;z-index:4}
+main{max-width:860px;margin:0 auto;padding:18px}
+.intro{background:#fff;border:1px solid #dde3ee;border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:14px}
+.q{background:#fff;border:1px solid #dde3ee;border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.q h3{margin:0 0 10px;font-size:15.5px;font-weight:600}
+.num{color:#14365e}
+.opt{display:block;border:1px solid #cfd7e6;border-radius:8px;padding:9px 12px;margin:7px 0;cursor:pointer;font-size:15px}
+.opt input{margin-right:9px}
+.opt.sel{border-color:#14365e;background:#eef3fb}
+.opt.right{border-color:#1f8a4c;background:#e7f6ec}
+.opt.wrong{border-color:#c0392b;background:#fdecea}
+.exp{display:none;margin-top:10px;font-size:14px;background:#f7f9fd;border-left:4px solid #14365e;padding:8px 12px}
+.done .exp{display:block}
+.map{margin:6px 0 12px;border:1px solid #dde3ee;border-radius:8px;padding:6px;background:#fbfcfe}
+.map svg{width:100%;height:auto;display:block}
+button{font:inherit;cursor:pointer}
+#submit{display:block;margin:20px auto;background:#14365e;color:#fff;border:0;border-radius:8px;padding:12px 30px;font-size:16px;font-weight:600}
+#result{display:none;background:#fff;border:2px solid #14365e;border-radius:10px;padding:16px 18px;margin:16px 0;text-align:center}
+#result h2{margin:0 0 6px;font-size:22px}
+footer{text-align:center;font-size:13px;color:#5a6478;padding:24px 16px 40px}
+footer a{color:#229ED9;font-weight:600}
+@media(max-width:600px){.bar{top:auto;position:static}header{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Karnataka e-Exam Test Series logo" onerror="this.style.display='none'">
+  <div class="brand">
+    <h1>Karnataka e-Exam Test Series (CBT Mocks)</h1>
+    <p>KEA FDA / SDA / VAO GS Revision Mock — 100 Questions</p>
+  </div>
+  <a class="tg" href="https://t.me/KarnatakaeExamseries" target="_blank" rel="noopener">Join Telegram</a>
+</header>
+<div class="bar">
+  <span>Answered: <b id="answered">0</b> / 100</span>
+  <span>Marking: +1 correct, −0.25 wrong, 0 unanswered</span>
+  <span>Time: <b id="timer">00:00</b></span>
+</div>
+<main>
+  <div class="intro">
+    Patterns covered: statement-based, "how many are correct", match the following, correct pair, incorrect pair, assertion–reason, chronology and map questions. Answer all you can, then press <b>Submit test</b> at the bottom to see your score and explanations.
+  </div>
+  <div id="result"></div>
+  <div id="quiz"></div>
+  <button id="submit">Submit test</button>
+</main>
+<footer>
+  Karnataka e-Exam Test Series (CBT Mocks) · Daily tests and revision on Telegram: <a href="https://t.me/KarnatakaeExamseries" target="_blank" rel="noopener">t.me/KarnatakaeExamseries</a>
+</footer>
+
+<script>
+const MAPS = {
+coast: `<svg viewBox="0 0 260 300" role="img" aria-label="Schematic Karnataka coast with points P, Q, R, S"><text x="12" y="20" font-size="13" font-weight="600" fill="#1c2333">Karnataka coast (schematic)</text><path d="M150 35 L145 90 L155 150 L165 210 L175 260 L180 290" fill="none" stroke="#5a6478" stroke-width="2"/><text x="40" y="160" font-size="12" fill="#5a6478">Arabian</text><text x="40" y="176" font-size="12" fill="#5a6478">Sea</text><text x="180" y="45" font-size="12" fill="#5a6478">Goa</text><text x="190" y="290" font-size="12" fill="#5a6478">Kerala</text><g font-size="13" font-weight="700" text-anchor="middle"><circle cx="146" cy="70" r="10" fill="#f6c76d"/><text x="146" y="75">P</text><circle cx="151" cy="125" r="10" fill="#f6c76d"/><text x="151" y="130">Q</text><circle cx="163" cy="200" r="10" fill="#f6c76d"/><text x="163" y="205">R</text><circle cx="174" cy="255" r="10" fill="#f6c76d"/><text x="174" y="260">S</text></g></svg>`,
+indus: `<svg viewBox="0 0 420 400" role="img" aria-label="Schematic Indus system with points A to E"><text x="12" y="20" font-size="13" font-weight="600" fill="#1c2333">Indus system (schematic)</text><g fill="none" stroke="#378ADD"><path d="M130 40 L110 385" stroke-width="3"/><path d="M250 50 L180 210" stroke-width="1.6"/><path d="M310 110 L180 210 L120 340" stroke-width="2"/><path d="M350 80 L310 110" stroke-width="1.6"/><path d="M355 140 L310 110" stroke-width="1.6"/><path d="M300 195 L150 275" stroke-width="1.6"/><path d="M325 260 L250 305" stroke-width="1.6"/><path d="M380 220 L360 230 L250 305 L120 342" stroke-width="1.6"/></g><g font-size="12" fill="#1c2333"><text x="140" y="60">Indus</text><text x="256" y="58">Jhelum</text><text x="355" y="78">Chandra</text><text x="360" y="150">Bhaga</text><text x="230" y="140">Chenab</text><text x="280" y="186">Ravi</text><text x="332" y="264">Beas</text><text x="342" y="212">Satluj</text></g><g font-size="13" font-weight="700" text-anchor="middle"><circle cx="310" cy="110" r="10" fill="#f6c76d"/><text x="310" y="115">A</text><circle cx="180" cy="210" r="10" fill="#f6c76d"/><text x="180" y="215">B</text><circle cx="250" cy="305" r="10" fill="#f6c76d"/><text x="250" y="310">C</text><circle cx="118" cy="344" r="10" fill="#f6c76d"/><text x="96" y="349">D</text><circle cx="360" cy="230" r="10" fill="#f6c76d"/><text x="360" y="235">E</text></g></svg>`
+};
+
+/* Each item: q = question, o = options (FIRST option is the correct one; order is shuffled on screen), e = explanation, m = map key */
+const Q = [
+{q:"Consider these statements about decomposition: 1. Humus is highly resistant to microbial action. 2. Decomposition is mainly an anaerobic process. 3. Detritus rich in lignin decomposes slowly. 4. In leaching, nutrients sink into soil as unavailable salts. How many statements are correct?",o:["Only three","Only one","Only two","All four"],e:"Statement 2 is wrong: decomposition needs oxygen (aerobic). The other three are correct.",fixed:true},
+{q:"Choose the CORRECT pair.",o:["Lichen – indicator of SO2 pollution","Mycorrhiza – alga + fungus","Bryophyte – dominant sporophyte","Gymnosperm – triploid endosperm"],e:"Mycorrhiza = fungus + plant root; bryophytes have a dominant gametophyte; gymnosperm endosperm is haploid."},
+{q:"Consider: 1. HIV is a retrovirus with RNA. 2. HIV mainly destroys B-lymphocytes. 3. ELISA is a screening test for HIV. 4. HIV spreads through mosquito bites. Which are correct?",o:["1 and 3 only","1 and 2 only","1, 3 and 4 only","2 and 3 only"],e:"HIV attacks helper T cells (CD4), not B cells, and does not spread through mosquitoes."},
+{q:"Match: (a) Malaria (b) Dengue (c) Filariasis (d) Typhoid — (1) Aedes (2) Culex (3) Female Anopheles (4) Salmonella bacterium",o:["a-3, b-1, c-2, d-4","a-1, b-3, c-2, d-4","a-3, b-2, c-1, d-4","a-2, b-1, c-3, d-4"],e:"Malaria–Anopheles, Dengue–Aedes, Filariasis–Culex, Typhoid–Salmonella (Widal test)."},
+{q:"Which is an example of PASSIVE immunity?",o:["IgA antibodies passed to a baby through colostrum","Immunity after a polio vaccine","Immunity after recovering from chickenpox","Immunity after a BCG shot"],e:"Passive = ready-made antibodies given. Vaccines and infections make the body produce its own (active)."},
+{q:"Assertion (A): Hot water released from power plants reduces dissolved oxygen in rivers. Reason (R): Solubility of gases in water decreases as temperature rises.",o:["A and R are true, and R explains A","A and R are true, but R does not explain A","A is true, R is false","A is false, R is true"],e:"This is thermal pollution: warmer water holds less oxygen.",fixed:true},
+{q:"Choose the INCORRECT pair.",o:["Isoneph – equal rainfall","Isobar – equal pressure","Isohel – equal sunshine","Isohyet – equal rainfall"],e:"Isoneph joins places of equal cloudiness."},
+{q:"The correct order of friction, from highest to lowest, is:",o:["Static > Sliding > Rolling","Rolling > Sliding > Static","Sliding > Static > Rolling","Static > Rolling > Sliding"],e:"That is why wheels and ball bearings reduce energy loss."},
+{q:"A fielder pulls his hands back while catching a fast ball. Which law explains this?",o:["Newton's second law — longer time reduces force","Newton's first law — inertia of rest","Newton's third law — action and reaction","Newton's law of cooling"],e:"F = change in momentum ÷ time. More time, less force on the hands."},
+{q:"Which statement about a transformer is INCORRECT?",o:["It works on direct current (DC)","It works on mutual induction","It can step voltage up or down","It has primary and secondary coils"],e:"A transformer needs a changing magnetic field, so it works only on AC."},
+{q:"Match: (a) Formalin (b) Sodium benzoate (c) Carbon tetrachloride (d) Iodoform — (1) Antiseptic (2) Fire extinguisher (3) Food preservative (4) Preserving biological specimens",o:["a-4, b-3, c-2, d-1","a-4, b-2, c-3, d-1","a-3, b-4, c-2, d-1","a-1, b-3, c-2, d-4"],e:"Formalin = specimens, sodium benzoate = food, CCl4 = fire, iodoform = antiseptic."},
+{q:"The black layer formed on silver articles is:",o:["Silver sulphide","Silver oxide","Silver chloride","Silver carbonate"],e:"Silver reacts with H2S in air. Copper's green coat is basic copper carbonate; rust is hydrated iron oxide."},
+{q:"Galvanisation protects iron by coating it with:",o:["Zinc","Tin","Chromium","Copper"],e:"Rusting needs both oxygen and moisture; zinc keeps them away."},
+{q:"Arrange the speed of sound from fastest to slowest:",o:["Steel > Water > Air","Water > Air > Steel","Air > Steel > Water","Steel > Air > Water"],e:"Solids > liquids > gases; zero in a vacuum."},
+{q:"Consider: 1. Strait of Hormuz lies between Iran and Oman. 2. Strait of Malacca lies between Malaysia and Sumatra. 3. Palk Strait lies between Andhra Pradesh and Sri Lanka. Which are correct?",o:["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],e:"Palk Strait lies between Tamil Nadu and Sri Lanka."},
+{q:"The Indian Ocean Rim Association (IORA) is headquartered at:",o:["Ebene, Mauritius","Colombo, Sri Lanka","Male, Maldives","Perth, Australia"],e:"Founded in 1997. India's SAGAR vision dates from 2015 and was widened as MAHASAGAR in 2025."},
+{q:"Choose the CORRECT pair of cyclone name and region.",o:["Willy-willy – Australia","Typhoon – Caribbean","Hurricane – Bay of Bengal","Cyclone – North-West Pacific"],e:"Typhoon = NW Pacific; Hurricane = Americas/Caribbean; Cyclone = Indian Ocean."},
+{q:"Arrange the belts of the northern plains from north to south:",o:["Bhabar, Terai, Bhangar, Khadar","Terai, Bhabar, Bhangar, Khadar","Bhabar, Bhangar, Terai, Khadar","Khadar, Bhangar, Terai, Bhabar"],e:"Streams vanish in Bhabar and reappear in marshy Terai; then old alluvium (Bhangar) and new alluvium (Khadar)."},
+{q:"Who first used the term 'Green Revolution'?",o:["William S. Gaud","Norman Borlaug","M.S. Swaminathan","M.S. Randhawa"],e:"Gaud (USAID) in 1968. Borlaug = father worldwide (Nobel 1970); Swaminathan = father in India."},
+{q:"Choose the INCORRECT pair.",o:["Yellow Revolution – fish","White Revolution – milk","Silver Revolution – eggs","Blue Revolution – fish"],e:"Yellow Revolution = oilseeds."},
+{q:"Choose the INCORRECT coalfield–state pair.",o:["Talcher – Jharkhand","Raniganj – West Bengal","Jharia – Jharkhand","Tattapani – Chhattisgarh"],e:"Talcher is in Odisha."},
+{q:"Map question: On the Karnataka coast map, point P (northernmost, near Goa) marks:",o:["Karwar","Bhatkal","Malpe","Mangaluru"],e:"Karwar is at the mouth of the Kali river and hosts INS Kadamba.",m:"coast"},
+{q:"Map question: Point S (southernmost on the Karnataka coast map) marks Karnataka's only major port. It is:",o:["New Mangalore Port, Panambur","Karwar Port","Belekeri Port","Malpe Harbour"],e:"New Mangalore lies where the Gurupura and Netravati meet. It celebrated its golden jubilee in Nov 2025.",m:"coast"},
+{q:"Choose the INCORRECT river–port pair.",o:["Sharavathi – Karwar","Kali – Karwar","Aghanashini – Kumta/Tadadi","Netravati – Mangaluru"],e:"Sharavathi meets the sea at Honnavar."},
+{q:"About the NDMA: 1. It is chaired by the Union Home Minister. 2. It can have up to 9 members including the Vice-Chairperson. 3. Members serve 5 years. Which are correct?",o:["2 and 3 only","1 and 2 only","1 and 3 only","1, 2 and 3"],e:"The Prime Minister chairs NDMA."},
+{q:"President's Rule can continue beyond one year only when:",o:["A National Emergency is in force and the Election Commission certifies elections cannot be held","The Governor recommends it","The Supreme Court permits it","Lok Sabha alone approves it"],e:"44th Amendment condition. Maximum is 3 years."},
+{q:"Which Article automatically suspends Article 19 during a National Emergency declared on war or external aggression?",o:["Article 358","Article 359","Article 356","Article 360"],e:"Art. 359 lets the President suspend enforcement of other rights, except Arts 20 and 21."},
+{q:"Tribunals (Part XIV-A, Articles 323A and 323B) were added by:",o:["42nd Amendment, 1976","44th Amendment, 1978","73rd Amendment, 1992","86th Amendment, 2002"],e:"Administrative Tribunals Act followed in 1985."},
+{q:"Arrange in order: (a) 73rd Amendment (b) Ashok Mehta Committee (c) PESA Act (d) G.V.K. Rao Committee",o:["b, d, a, c","d, b, a, c","b, a, d, c","b, d, c, a"],e:"1977 → 1985 → 1992 → 1996."},
+{q:"Which states are parties to the Mahadayi Water Disputes Tribunal?",o:["Goa, Karnataka, Maharashtra","Karnataka, Kerala, Tamil Nadu, Puducherry","Karnataka, Maharashtra, Andhra Pradesh","Goa and Karnataka only"],e:"The Cauvery tribunal involves Karnataka, Kerala, Tamil Nadu and Puducherry."},
+{q:"After the Bardoli Satyagraha (1928), which committee reduced the land revenue hike to 6.03%?",o:["Maxwell–Broomfield Committee","Hunter Committee","Simon Commission","Butler Committee"],e:"Bardoli earned Vallabhbhai Patel the title 'Sardar'."},
+{q:"Who was the first Muslim President of the Indian National Congress?",o:["Badruddin Tyabji (Madras, 1887)","Maulana Abul Kalam Azad","M.A. Ansari","Rahimtulla Sayani"],e:"1885 Bonnerjee, 1886 Naoroji, 1887 Tyabji, 1888 George Yule (first English president)."},
+{q:"Arrange in order: (a) Wheeler at Brahmagiri (b) Primrose at Lingsugur (c) Bruce Foote at Pallavaram (d) John Evans on the Narmada",o:["b, d, c, a","b, c, d, a","d, b, c, a","c, b, d, a"],e:"1842 → 1853 → 1863 → 1947."},
+{q:"Choose the INCORRECT site–period pair.",o:["Hunsgi – Neolithic","Brahmagiri – Neolithic to Megalithic","Maski – Neolithic/Chalcolithic","Piklihal – Neolithic"],e:"Hunsgi–Baichbal (Yadgir) is a Palaeolithic site."},
+{q:"The Shore Temple at Mahabalipuram was built by:",o:["Narasimhavarman II (Rajasimha)","Narasimhavarman I (Mamalla)","Mahendravarman I","Nandivarman III"],e:"Mamalla built the Pancha Rathas; Mahendravarman made cave mandapas."},
+{q:"About the Badami caves: 1. Cave 1 is Shaiva. 2. Cave 3 is Vaishnava. 3. Cave 4 is Jain. 4. Cave 2 is Buddhist. How many are correct?",o:["Only three","Only one","Only two","All four"],e:"Cave 2 is Vaishnava, not Buddhist.",fixed:true},
+{q:"Choose the CORRECT banknote–monument pair.",o:["₹50 – Hampi stone chariot","₹200 – Ellora caves","₹100 – Sanchi Stupa","₹20 – Rani ki Vav"],e:"₹200 Sanchi, ₹100 Rani ki Vav, ₹20 Ellora."},
+{q:"Ranigumpha, a double-storeyed rock-cut monastery, is associated with:",o:["Jains, King Kharavela, Odisha","Ajivikas, Ashoka, Bihar","Buddhists, Satavahanas, Maharashtra","Hindus, Pallavas, Tamil Nadu"],e:"Udayagiri caves near Bhubaneswar; Kharavela's Hathigumpha inscription is nearby."},
+{q:"The 4th Buddhist Council was presided over by ___ with ___ as vice-president.",o:["Vasumitra; Ashvaghosha","Mahakashyapa; Ananda","Moggaliputta Tissa; Upali","Parsva; Nagarjuna"],e:"Kundalavana, Kashmir, under Kanishka; Buddhism split into Hinayana and Mahayana."},
+{q:"Which Buddhist council is CORRECTLY matched with its patron?",o:["2nd council (Vaishali) – Kalashoka","1st council (Rajagriha) – Ashoka","3rd council (Pataliputra) – Kanishka","4th council (Kashmir) – Ajatashatru"],e:"1st Ajatashatru, 2nd Kalashoka, 3rd Ashoka, 4th Kanishka."},
+{q:"Which Deccan Sultanate did NOT join the alliance at the Battle of Talikota (1565)?",o:["Berar","Bijapur","Golconda","Ahmadnagar"],e:"Vijayanagara under Rama Raya lost; Hampi was sacked."},
+{q:"Arrange in order: (a) Rendition of Mysore (b) Kittur revolt (c) Halagali Bedas revolt (d) Nagar rebellion",o:["b, d, c, a","d, b, c, a","b, c, d, a","b, d, a, c"],e:"1824 → 1830–31 → 1857 → 1881."},
+{q:"Which was the first INC session held in a village?",o:["Faizpur","Belagavi","Karachi","Haripura"],e:"Faizpur (1936), presided by Nehru. Belagavi 1924 = Gandhi's only presidency."},
+{q:"The Hindustani Seva Dal was founded by ___ with headquarters at ___.",o:["Dr. N.S. Hardikar; Dharwad","Umabai Kundapur; Mangaluru","Kamaladevi Chattopadhyay; Belagavi","Mahatma Gandhi; Wardha"],e:"Umabai Kundapur led about 150 women volunteers at the 1924 Belagavi session."},
+{q:"Assertion (A): Tagore returned his Kaiser-i-Hind medal after Jallianwala Bagh. Reason (R): The crowd at Jallianwala Bagh had gathered against the Rowlatt Act and the arrest of Kitchlew and Satyapal.",o:["A is false, but R is true","A and R are true, and R explains A","A is true, but R is false","A and R are both false"],e:"Tagore gave up his knighthood; Gandhi returned the Kaiser-i-Hind."},
+{q:"Who was Congress President during the Quit India Movement (1942)?",o:["Maulana Abul Kalam Azad","Jawaharlal Nehru","Vallabhbhai Patel","Subhas Chandra Bose"],e:"Gandhi gave the 'Do or Die' call at Gowalia Tank, Bombay."},
+{q:"Dyarchy in the provinces was introduced by ___ and removed by ___.",o:["GoI Act 1919; GoI Act 1935","GoI Act 1909; GoI Act 1919","GoI Act 1935; Independence Act 1947","GoI Act 1892; GoI Act 1909"],e:"1935 Act brought provincial autonomy and proposed dyarchy at the Centre."},
+{q:"Assertion (A): Dadabhai Naoroji called the Mont-Ford Reforms a method of draining India's wealth. Reason (R): Dadabhai Naoroji died in 1917.",o:["A is false, but R is true","A and R are true, and R explains A","A is true, but R is false","A and R are both false"],e:"The reforms came in 1919, after his death. The quote is Gandhi's."},
+{q:"Choose the CORRECT pair from the national movement.",o:["Champaran 1917 – tinkathia indigo system","Bardoli 1928 – Rajkumar Shukla","Khilafat – Sardar Patel","Quit India – Lahore session"],e:"Rajkumar Shukla invited Gandhi to Champaran; Khilafat was led by the Ali brothers."},
+{q:"Who wrote the Allahabad Pillar Inscription (Prayaga Prashasti)?",o:["Harisena","Chapada","Mangalesha","Ranna"],e:"Chapada = Ashoka's scribe in Karnataka edicts; Mangalesha = Badami Chalukya king; Ranna = Kannada poet."},
+{q:"Consider: 1. WPI includes services. 2. RBI's inflation target is 4% with a 2–6% band. 3. Core inflation excludes food and fuel. 4. Disinflation means prices are falling. How many are correct?",o:["Only two","Only one","Only three","All four"],e:"WPI covers goods only; disinflation means prices rise more slowly. Statements 2 and 3 are correct.",fixed:true},
+{q:"Which is correct about the Monetary Policy Committee?",o:["6 members; chaired by the RBI Governor; 3 appointed by the Centre","6 members; chaired by the Finance Minister","5 members; all from RBI","9 members; chaired by the Prime Minister"],e:"3 from RBI (Governor, Deputy Governor, one officer) + 3 Central Government nominees."},
+{q:"Under which RBI facility do banks park surplus money WITHOUT giving collateral?",o:["Standing Deposit Facility (SDF)","Repo","Marginal Standing Facility (MSF)","Reverse repo"],e:"SDF is the floor of the corridor (5.75% after Dec 2026). Reverse repo uses securities."},
+{q:"After the RBI MPC meeting of 4 December 2026, the repo rate is:",o:["6.00%","5.50%","6.25%","5.25%"],e:"Raised by 50 bps from 5.50%. MSF and Bank Rate are 6.25%; SDF 5.75%."},
+{q:"Match: (a) CRR (b) SLR (c) Bank Rate (d) MSF — (1) Banking Regulation Act 1949 (2) Overnight emergency borrowing (3) RBI Act 1934, cash with RBI (4) Section 49 of RBI Act, no collateral",o:["a-3, b-1, c-4, d-2","a-1, b-3, c-4, d-2","a-3, b-1, c-2, d-4","a-4, b-1, c-3, d-2"],e:"CRR earns no interest; SLR is held by the bank itself."},
+{q:"A typewriter mechanic loses his job when offices switch to computers. This is:",o:["Structural unemployment","Frictional unemployment","Cyclical unemployment","Seasonal unemployment"],e:"Skill or technology mismatch = structural. Cyclical comes from a recession."},
+{q:"Which stage of demographic transition sees a 'population explosion'?",o:["Stage 2: high birth rate, falling death rate","Stage 1: high birth rate, high death rate","Stage 3: falling birth rate, low death rate","Stage 4: low birth rate, low death rate"],e:"Deaths fall first; births fall later. India is broadly in Stage 3."},
+{q:"Cannan's optimum population is the size at which:",o:["Per capita income is the highest","Total population is the lowest","Food supply grows geometrically","Birth rate equals death rate"],e:"The optimum shifts when technology changes."},
+{q:"Which is a 'positive check' in Malthus's theory?",o:["Famine","Late marriage","Family planning","Moral restraint"],e:"Positive checks raise deaths (famine, disease, war). Preventive checks lower births."},
+{q:"Match the Five-Year Plan: (a) 1st Plan (b) 2nd Plan (c) 6th Plan (d) 8th Plan — (1) NABARD set up (2) Human resource development (3) Harrod–Domar model (4) Mahalanobis model",o:["a-3, b-4, c-1, d-2","a-4, b-3, c-1, d-2","a-3, b-4, c-2, d-1","a-3, b-1, c-4, d-2"],e:"NABARD came in 1982, during the 6th Plan."},
+{q:"Consider: 1. The Planning Commission was a constitutional body. 2. The NDC was set up in 1952. 3. NITI Aayog was set up on 1 January 2015. 4. NITI Aayog allocates funds to states. How many are correct?",o:["Only two","Only one","Only three","All four"],e:"The Planning Commission came from a Cabinet resolution; NITI Aayog does not allocate funds.",fixed:true},
+{q:"Choose the INCORRECT rank pair in NITI Aayog.",o:["CEO – Cabinet Minister rank","Vice-Chairperson – Cabinet Minister rank","Full-time member – Minister of State rank","Chairperson – Prime Minister"],e:"CEO has the rank of Secretary to the Government of India."},
+{q:"Shadow prices are mainly used in:",o:["Cost–benefit analysis of projects","Calculating CPI","Setting GST rates","Fixing the repo rate"],e:"They estimate true social value when market prices are absent or distorted."},
+{q:"A firm has investment of ₹2 crore and turnover of ₹14 crore. Under the MSME limits from April 2025 it is:",o:["Small","Micro","Medium","Not an MSME"],e:"Micro allows turnover up to ₹10 crore. Crossing either limit moves a firm up."},
+{q:"The MEDIUM enterprise limits (from 1 April 2025) are investment and turnover up to:",o:["₹125 crore and ₹500 crore","₹50 crore and ₹250 crore","₹25 crore and ₹100 crore","₹100 crore and ₹400 crore"],e:"Old Medium limits were ₹50 crore and ₹250 crore."},
+{q:"Money sent home by Indians working abroad is recorded in:",o:["The current account of BoP","The capital account of BoP","Balance of Trade","Forex reserves only"],e:"Remittances are invisibles (secondary income) in the current account. BoT covers goods only."},
+{q:"A Karnataka trader sells goods to a buyer in Tamil Nadu. Which GST applies?",o:["IGST","CGST + SGST","UTGST","SGST only"],e:"Inter-state supply and imports attract IGST, collected by the Centre."},
+{q:"Consider about the GST Council: 1. It is under Article 279A. 2. It is chaired by the Prime Minister. 3. The Centre holds one-third of the vote weight. 4. Its quorum is 50% of members. Which are correct?",o:["1, 3 and 4 only","1 and 2 only","2, 3 and 4 only","1, 2, 3 and 4"],e:"The Union Finance Minister chairs it; decisions need three-fourths majority."},
+{q:"GST 2.0 (from 22 September 2025) removed which slabs?",o:["12% and 28%","5% and 18%","18% and 28%","5% and 12%"],e:"Main slabs are now 5% and 18%, with 40% on luxury and sin goods."},
+{q:"Who took charge as IBBI Chairperson on 25 November 2026?",o:["Rahul Madan","Ravi Mital","Jayanti Prasad","Ashok Kumar Lahiri"],e:"IBBI: set up 1 Oct 2016 under IBC 2016, Ministry of Corporate Affairs."},
+{q:"Which body is NOT a financial intermediary?",o:["SEBI","SIDBI","State Financial Corporations","GIC"],e:"SEBI is a market regulator."},
+{q:"Arrange in order: (a) WTO (b) GATT (c) IMF (d) European Union",o:["c, b, d, a","b, c, d, a","c, b, a, d","c, d, b, a"],e:"IMF 1944–45 → GATT 1947 → EU 1992–93 → WTO 1995."},
+{q:"Choose the INCORRECT hotspot–region pair for India.",o:["Indo-Burma – Nicobar Islands","Sundaland – Nicobar Islands","Western Ghats–Sri Lanka – Karnataka","Himalaya – Arunachal Pradesh"],e:"Indo-Burma covers North-East India and the Andamans; Nicobar is in Sundaland."},
+{q:"The term 'keystone species' was coined by:",o:["Robert T. Paine (1969)","Norman Myers (1988)","Lindeman","A.G. Tansley"],e:"Myers gave the hotspot idea; Lindeman gave the 10% law."},
+{q:"Arrange in order: (a) Kyoto Protocol (b) CITES (c) Montreal Protocol (d) Ramsar Convention",o:["d, b, c, a","b, d, c, a","d, c, b, a","d, b, a, c"],e:"1971 → 1973 → 1987 → 1997."},
+{q:"Choose the CORRECT pair.",o:["Nagoya Protocol – access and benefit sharing","Cartagena Protocol – mercury","Kigali Amendment – persistent organic pollutants","Basel Convention – wetlands"],e:"Cartagena = biosafety; Kigali = HFCs; Basel = hazardous waste."},
+{q:"Which statement about Karnataka tiger reserves is correct?",o:["Bandipur is the largest and BRT the smallest","BRT is the largest and Bandipur the smallest","Kali reserve is in Chamarajanagar","Karnataka has 6 tiger reserves"],e:"Five reserves; Kali is in Uttara Kannada; Bandipur joined Project Tiger in 1973."},
+{q:"India's 58th tiger reserve, Madhav, is in:",o:["Madhya Pradesh","Rajasthan","Maharashtra","Karnataka"],e:"Declared March 2025; MP's 9th reserve. Last tiger count (2022): 3,682."},
+{q:"In Karnataka's crop calendar, the Rabi (Hingaru) season is:",o:["October to December","October to March","April to September","January to March"],e:"Karnataka: Kharif Apr–Sep, Rabi Oct–Dec, Summer Jan–Mar. India's Rabi = Oct–Mar."},
+{q:"Which rice crop of eastern India depends most on irrigation?",o:["Boro","Aman","Aus","None; all are rain-fed"],e:"Boro is sown Nov–Dec and harvested Mar–May. Aman is the main Kharif crop."},
+{q:"The Köppen climate type 'As' (dry summer, winter rain) is found in:",o:["Coromandel coast of Tamil Nadu","Kerala coast","Thar desert","Ganga plain"],e:"Kerala = Amw; Thar = BWhw; Ganga plain = Cwg."},
+{q:"Consider about DPSP: 1. Article 43B was added by the 97th Amendment. 2. Article 45 now covers children below 6 years. 3. Article 48A was added by the 44th Amendment. Which are correct?",o:["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],e:"48A came with the 42nd Amendment (1976)."},
+{q:"Choose the CORRECT 'borrowed from' pair.",o:["DPSP – Ireland; Fundamental Duties – USSR","DPSP – USA; Fundamental Duties – Ireland","DPSP – UK; Fundamental Duties – Japan","DPSP – USSR; Fundamental Duties – Ireland"],e:"Both are non-justiciable."},
+{q:"Which Fundamental Duty clause asks parents to provide education to children aged 6–14?",o:["51A(k)","51A(j)","51A(h)","51A(a)"],e:"Added by the 86th Amendment (2002). 51A(j) = excellence; 51A(h) = scientific temper."},
+{q:"About the Attorney General: 1. The AG is a member of the Union Cabinet. 2. The AG can speak in Parliament but cannot vote. 3. The AG has a fixed 5-year term. 4. The AG has the right of audience in all courts in India. How many are correct?",o:["Only two","Only one","Only three","All four"],e:"Statements 2 and 4 are correct. The AG serves at the President's pleasure; R. Venkataramani is AG until 30 Sept 2027.",fixed:true},
+{q:"In which years was a National Emergency proclaimed in India?",o:["1962, 1971, 1975","1962, 1965, 1971","1965, 1971, 1975","1962, 1975, 1977"],e:"China war, Pakistan war, internal emergency. Financial Emergency has never been declared."},
+{q:"The 44th Amendment replaced 'internal disturbance' in Article 352 with:",o:["Armed rebellion","War","External aggression","Civil unrest"],e:"It also required written Cabinet advice and approval within 1 month by special majority."},
+{q:"A joint sitting of Parliament (Article 108) CANNOT be called for:",o:["A Money Bill","An ordinary bill","A bill on a social issue","A banking regulation bill"],e:"Not for Money Bills or Constitutional Amendment Bills. The Speaker presides."},
+{q:"Consider: 1. Rajya Sabha can never be dissolved. 2. Lok Sabha's maximum strength is now 550. 3. Quorum is one-fourth of total members. 4. The gap between two sessions cannot exceed 6 months. Which are correct?",o:["1, 2 and 4 only","1, 2 and 3 only","2 and 4 only","1, 2, 3 and 4"],e:"Quorum is one-tenth. 552 became 550 after the 104th Amendment ended Anglo-Indian seats."},
+{q:"Match: (a) Art. 338 (b) Art. 338A (c) Art. 338B — (1) Backward Classes, 102nd Amendment (2) Scheduled Tribes, 89th Amendment (3) Scheduled Castes",o:["a-3, b-2, c-1","a-2, b-3, c-1","a-3, b-1, c-2","a-1, b-2, c-3"],e:"All three are constitutional bodies that investigate and recommend."},
+{q:"The Constitution (132nd Amendment) Bill 2026 mainly links:",o:["33% women's reservation to a new delimitation","One Nation One Election to Lok Sabha polls","GST compensation to states","Statehood for Jammu and Kashmir"],e:"Lok Sabha passed it on 1 Dec 2026; 14 states ratified by 11 Dec. The 106th Amendment (2023) first gave the reservation."},
+{q:"Choose the CORRECT pair.",o:["Janjatiya Gaurav Divas – 15 November (Birsa Munda)","Merged UT of Dadra and Nagar Haveli and Daman and Diu – HQ Silvassa","National Unity Day – 2 October","Parakram Diwas – 25 June"],e:"Merged UT HQ is Daman; Unity Day 31 Oct; Parakram Diwas 23 Jan."},
+{q:"Under the Indus Waters Treaty (1960): 1. India got the eastern rivers Ravi, Beas and Satluj. 2. The World Bank brokered it. 3. Pakistan got the Chenab. 4. India placed it in abeyance in April 2025. How many are correct?",o:["All four","Only three","Only two","Only one"],e:"Western rivers (Indus, Jhelum, Chenab) went to Pakistan. Abeyance followed the Pahalgam attack; a Court of Arbitration said in Aug 2026 the treaty is still in force, which India rejected.",fixed:true},
+{q:"Choose the INCORRECT river–project pair.",o:["Ratle – Satluj","Bhakra Nangal – Satluj","Pong – Beas","Kishenganga – Jhelum basin"],e:"Ratle (850 MW) is on the Chenab."},
+{q:"Map question: On the Indus map, point B, where the Jhelum joins the Chenab, is:",o:["Trimmu","Harike","Mithankot","Tandi"],e:"Trimmu is near Jhang in Pakistan.",m:"indus"},
+{q:"Map question: Point C, where the Beas meets the Satluj, is:",o:["Harike","Trimmu","Sarai Sidhu","Shipki La"],e:"The Indira Gandhi Canal starts at Harike. The Beas flows entirely in India.",m:"indus"},
+{q:"Map question: Point A, where the Chandra and Bhaga meet to form the Chenab, is:",o:["Tandi (Himachal Pradesh)","Kishtwar","Riasi","Bara-lacha Pass"],e:"Chandra and Bhaga rise on either side of Bara-lacha Pass and meet at Tandi.",m:"indus"},
+{q:"Map question: Point D, where the combined Panjnad joins the Indus, is:",o:["Mithankot","Harike","Trimmu","Chillas"],e:"Point E is Shipki La, where the Satluj enters India.",m:"indus"},
+{q:"Choose the CORRECT river–other name pair.",o:["Chenab – Chandrabhaga","Ravi – Vitasta","Beas – Sutudri","Satluj – Iravati"],e:"Ravi = Parushni/Iravati; Jhelum = Vitasta; Beas = Vipasa/Argikiya; Satluj = Sutudri, Langchen Khambab in Tibet."},
+{q:"Which statement about Karnataka's tribes is correct?",o:["Jenu Kuruba and Koraga are Karnataka's two PVTGs","Lambanis are listed as ST in Karnataka","Siddis live mainly in Chamarajanagar","Soligas live mainly in Uttara Kannada"],e:"Lambanis are SC in Karnataka; Siddis live in Uttara Kannada; Soligas in BR Hills, Chamarajanagar."}
+];
+
+const ORDERED = ["Only one","Only two","Only three","All four"];
+const quiz = document.getElementById('quiz');
+let submitted = false;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+Q.forEach((item,qi)=>{
+  let opts = item.o.map((t,i)=>({t,ok:i===0}));
+  if (item.o.every(t=>ORDERED.includes(t))) opts.sort((x,y)=>ORDERED.indexOf(x.t)-ORDERED.indexOf(y.t));
+  else if (!item.fixed) shuffle(opts);
+  item.view = opts;
+  const div = document.createElement('div');
+  div.className='q'; div.id='q'+qi;
+  let html = `<h3><span class="num">Q${qi+1}.</span> ${item.q}</h3>`;
+  if (item.m && (qi===0 || Q[qi-1].m!==item.m)) html += `<div class="map">${MAPS[item.m]}</div>`;
+  opts.forEach((op,oi)=>{
+    html += `<label class="opt"><input type="radio" name="q${qi}" value="${oi}">(${String.fromCharCode(65+oi)}) ${op.t}</label>`;
+  });
+  html += `<div class="exp"></div>`;
+  div.innerHTML = html;
+  quiz.appendChild(div);
+});
+
+quiz.addEventListener('change',e=>{
+  if(submitted||e.target.type!=='radio')return;
+  const box=e.target.closest('.q');
+  box.querySelectorAll('.opt').forEach(l=>l.classList.toggle('sel',l.contains(e.target)));
+  document.getElementById('answered').textContent=document.querySelectorAll('#quiz input:checked').length;
+});
+
+const start=Date.now();
+const tmr=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);document.getElementById('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},1000);
+
+document.getElementById('submit').addEventListener('click',()=>{
+  if(submitted)return;
+  const left=100-document.querySelectorAll('#quiz input:checked').length;
+  if(left>0 && !confirm(left+' questions are unanswered. Submit anyway?'))return;
+  submitted=true; clearInterval(tmr);
+  let right=0,wrong=0;
+  Q.forEach((item,qi)=>{
+    const box=document.getElementById('q'+qi);
+    const chosen=box.querySelector('input:checked');
+    const labels=box.querySelectorAll('.opt');
+    const correctIdx=item.view.findIndex(o=>o.ok);
+    labels[correctIdx].classList.add('right');
+    if(chosen){const ci=+chosen.value; if(ci===correctIdx)right++; else {wrong++; labels[ci].classList.add('wrong');}}
+    box.querySelectorAll('input').forEach(i=>i.disabled=true);
+    box.querySelector('.exp').innerHTML='<b>Answer: ('+String.fromCharCode(65+correctIdx)+') '+item.view[correctIdx].t+'</b><br>'+item.e;
+    box.classList.add('done');
+  });
+  const score=(right-wrong*0.25).toFixed(2);
+  const r=document.getElementById('result');
+  r.innerHTML=`<h2>Your score: ${score} / 100</h2><p>Correct: ${right} · Wrong: ${wrong} · Unanswered: ${100-right-wrong} · Time: ${document.getElementById('timer').textContent}</p><p>Scroll down to see the answer and explanation for every question.</p><p><a class="tg" href="https://t.me/KarnatakaeExamseries" target="_blank" rel="noopener">Join our Telegram for daily tests</a></p>`;
+  r.style.display='block';
+  document.getElementById('submit').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
