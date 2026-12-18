@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper-2 ಕನ್ನಡ (Communication) – PYQ CBT Mock 1 | Karnataka e-Exam Test Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#16305e; --red:#c8102e; --ink:#1d2433; --muted:#5b6578; --line:#d9dee8; --soft:#f3f6fb;
+          --ans:#1f9d55; --notans:#d64545; --mark:#7b4bd1; --nv:#e9edf3; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Noto Sans Kannada","Noto Sans",system-ui,sans-serif; color:var(--ink); background:#eef1f6; font-size:16px; line-height:1.55; }
+  button { font-family:inherit; cursor:pointer; }
+  .hidden { display:none !important; }
+
+  header { background:var(--navy); color:#fff; display:flex; align-items:center; gap:12px; padding:8px 14px; position:sticky; top:0; z-index:5; }
+  header img { width:44px; height:44px; border-radius:6px; background:#fff; }
+  header .t { flex:1; min-width:0; }
+  header .t b { display:block; font-size:15px; line-height:1.3; }
+  header .t span { font-size:12px; color:#c9d4ea; }
+  .timer { background:#fff; color:var(--navy); font-weight:700; border-radius:6px; padding:4px 10px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .timer.low { background:var(--red); color:#fff; }
+
+  /* Start screen */
+  .card { background:#fff; border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,.08); padding:18px; }
+  .start { max-width:720px; margin:20px auto; }
+  .start h1 { color:var(--navy); font-size:22px; margin:0 0 4px; }
+  .start h1 span { color:var(--red); }
+  .start .meta { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0; }
+  .start .meta div { background:var(--soft); border-radius:8px; padding:8px; text-align:center; }
+  .start .meta b { display:block; font-size:20px; color:var(--navy); }
+  .start .meta small { color:var(--muted); font-size:12px; }
+  .start ul { padding-left:20px; margin:8px 0 14px; }
+  .btn { border:0; border-radius:8px; padding:10px 16px; font-size:15px; font-weight:600; }
+  .btn.primary { background:var(--navy); color:#fff; }
+  .btn.red { background:var(--red); color:#fff; }
+  .btn.ghost { background:#fff; color:var(--navy); border:1.5px solid var(--navy); }
+  .btn.purple { background:var(--mark); color:#fff; }
+  .tg { display:inline-flex; align-items:center; gap:6px; background:#229ed9; color:#fff; text-decoration:none; border-radius:8px; padding:9px 14px; font-weight:600; font-size:14px; }
+
+  /* Exam layout */
+  .exam { display:grid; grid-template-columns:1fr 290px; gap:14px; max-width:1180px; margin:14px auto; padding:0 12px; }
+  .qhead { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:10px; }
+  .qhead b { color:var(--navy); }
+  .qhead small { color:var(--muted); }
+  .qtext { font-size:17px; margin-bottom:10px; }
+  .qtext u { text-decoration-thickness:2px; text-decoration-color:var(--red); }
+  .note { font-size:13px; background:#fff8e6; border-left:3px solid #d08a00; padding:4px 8px; margin:6px 0 10px; }
+  table.lists { border-collapse:collapse; width:100%; margin:6px 0 12px; font-size:15.5px; }
+  table.lists th, table.lists td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+  table.lists th { background:var(--soft); color:var(--navy); }
+  .opt { display:flex; gap:10px; align-items:flex-start; border:1.5px solid var(--line); border-radius:8px; padding:9px 12px; margin:8px 0; cursor:pointer; background:#fff; }
+  .opt:hover { border-color:#9fb0cf; }
+  .opt.sel { border-color:var(--navy); background:#eaf0fb; }
+  .opt .n { flex:0 0 26px; height:26px; border-radius:50%; border:1.5px solid var(--navy); color:var(--navy); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+  .opt.sel .n { background:var(--navy); color:#fff; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; border-top:1px solid var(--line); padding-top:12px; }
+  .actions .sp { flex:1; }
+
+  .side h3 { margin:0 0 8px; color:var(--navy); font-size:15px; }
+  .legend { display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12.5px; margin-bottom:12px; }
+  .legend span { display:flex; align-items:center; gap:6px; }
+  .pal { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; }
+  .pb { height:38px; border-radius:6px; border:0; font-weight:700; font-size:14px; background:var(--nv); color:var(--ink); position:relative; }
+  .pb.na { background:var(--notans); color:#fff; }
+  .pb.a { background:var(--ans); color:#fff; }
+  .pb.m { background:var(--mark); color:#fff; border-radius:50%; }
+  .pb.am { background:var(--mark); color:#fff; border-radius:50%; }
+  .pb.am::after { content:""; position:absolute; right:3px; bottom:3px; width:9px; height:9px; border-radius:50%; background:var(--ans); border:1.5px solid #fff; }
+  .pb.cur { outline:3px solid var(--red); outline-offset:1px; }
+  .dot { width:16px; height:16px; border-radius:4px; display:inline-block; }
+  .side .submitwrap { margin-top:14px; }
+
+  /* Result */
+  .result { max-width:900px; margin:16px auto; padding:0 12px; }
+  .score { text-align:center; }
+  .score .big { font-size:44px; font-weight:700; color:var(--navy); line-height:1.1; }
+  .score .big small { font-size:20px; color:var(--muted); }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0; }
+  .stats div { border-radius:8px; padding:8px; color:#fff; text-align:center; }
+  .stats b { display:block; font-size:22px; }
+  .filters { display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 8px; }
+  .filters button { border:1.5px solid var(--navy); background:#fff; color:var(--navy); border-radius:20px; padding:4px 12px; font-size:13px; font-weight:600; }
+  .filters button.on { background:var(--navy); color:#fff; }
+  .rq { margin:10px 0; }
+  .rq .tag { font-size:12px; font-weight:700; border-radius:4px; padding:1px 7px; color:#fff; margin-left:6px; }
+  .ropt { border:1.5px solid var(--line); border-radius:8px; padding:6px 10px; margin:5px 0; font-size:15px; }
+  .ropt.right { border-color:var(--ans); background:#e9f7ef; }
+  .ropt.wrong { border-color:var(--notans); background:#fdecec; }
+  .exp { background:var(--soft); border-left:4px solid var(--navy); padding:8px 12px; border-radius:0 6px 6px 0; margin-top:8px; font-size:14.5px; }
+  .exp b { color:var(--navy); }
+  footer { text-align:center; color:var(--muted); font-size:12.5px; padding:16px 10px 30px; }
+  footer a { color:var(--navy); font-weight:700; }
+
+  @media (max-width: 860px) {
+    .exam { grid-template-columns:1fr; }
+    .start .meta, .stats { grid-template-columns:repeat(2,1fr); }
+    .pal { grid-template-columns:repeat(7,1fr); }
+    header .t b { font-size:13.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACgAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6A+Pfxc0f4VeHorieA6hrF6WTT9PRtplIxl2PO1BkZOCSSAPbynSrX9rDxvCNY/tvR/BtrMN8FnLCiOFPTK+XI4/4GQfYU20s4vGv7duprrCi4tfC+nLJZwvyoZEiKnHs87P9QPSvqHpXZJxoRSSTbV9TFJ1G9dD5u/4QH9qj/orWhf8Afsf/ACPS/wDCBftT/wDRWtC/79j/AOR6+kDSVH1qXZfch+yXd/efOI8CftUD/mrOg/8Afof/ACPS/wDCC/tUf9FY0D/vyP8A5Hr6NFOo+sy7L7kP2S7v7z5x/wCEF/ap/wCiseH/APvyP/kej/hBv2qf+iseH/8Avyv/AMj19G0UvrMuy+5B7Jd39585f8IL+1T/ANFY8P8A/fkf/I9J/wAIN+1T/wBFY8P/APflf/kevo6ij6zLsvuQeyXd/efOX/CDftU/9FX8P/8Aflf/AJHpP+EG/ap/6Kv4f/78r/8AI9fR1FP6zL+Vfcg9mu7+8+cf+EG/ap/6Kv4f/wC/K/8AyPR/wg37VX/RVvD/AP35X/5Hr6Ooo+sy/lX3IPZru/vPnH/hBv2qv+ir+Hv+/K//ACPSHwP+1Xn/AJKr4f8A+/S//I9fR5o5o+sy/lX3IPZLu/vPm/8A4Qj9qz/oqfh7/v0v/wAj0n/CEftW/wDRUvD/AP37X/5Gr6RwaBR9al/KvuQvZLu/vPl3WD+1f4EibWrjU9H8Y2MA8y4toYUdtg6/KI45D/wAk+1evfAj4saL8VfDT39jEbLUrQql/YO25oWPRlP8SNg4OB0IIBFeiEZr5b0ayj8Hft4vpuiAW9j4h0157qBOEDNE0jYH/XSLd/wI1aca8ZJpJpX0FZwa10Lvww4/bn+IX/YL/paV9L180fDTj9ur4gf9gr/2W0r6XqMV8UfRfkOls/Vnif7WHxa8RfCfRdDvfD1lpl1Jf3E0covY3YKEQMMbWXuawvip8e/EFh4t8O+BPh5o+n614pv44XvknVzFA8iBhENrDBAJdiThVxnvjm/+Ci5x4Z8IE9Be3J/8hLXA/Aq6m+Cnx9gsfiBbW0g1+wiEOrsS/lCbDLIrt/CW/duexGc4HOtOlF0lK13r8xSk+ax9U/FrxtqPw4+Dd94o1JtPu9atbeNFVI2S3munIUBVLbtmSTjOcDrXC/srfHLVfinf65pPiOz02z1GxijubZbNHUSQklXJDMTkNt/BhXC/8FBPEct0/hf4f2KzTTXEjahcQQqWdzzFCoUckkmUgeoFeceEvGsXhr9p3QvFUXhjVfCuk6gINPns9QjKHyjEluz52jIDLG59waKdBSpXtq9QlNqZ7B42+NXxb/4XtrXw38CeHvD2pyWR3W6XKssjoIUkYljKq5+b2rT8C/tC6t4i+HXju5v9AttK8W+E7GW4ktm3NBIV3DlSdylXUqy5PbB9PG/iGvjP/hrvxtP4C1EWOuW1rNcRv5YdpES0iZ40BUjewGBkde4rV+BlnoF1+zJ8VvE0d9c3vii8sLmPVfPIzGu1njK9yH3MxY9WBH8PNSpw5E7dhKTv95618A/j5c/EHwX4lfVLbT7TxNotrNeLBCrCGeEISrgFieGG1hnup71s/ss/FXXPif4K1fXfE1vplm9je+SPsiMibPKVyW3M3PzH8K+RvDnh7W/C/wAKdI+MfhouxjvbzStXiYkp5Ug8tCR/cYOUPo2w9a7D4N+Kv+ER/ZC+IVzDIUu73U1021PffNBGhI9wm9vwoqUItPl7pCjN6XPQvhX+1FrPin4y2fhrU9O0m28Paley21nPHHIJxnd5G4lyp3EKDwOW7Vf+PHxk+Nfw11i9u5vCvh2PwzJfvbaXdzgvJOoUspZUmyDhSeVHSvmLUrm5svht4UNj4S1rTdQ0e+mvjrUsDLBceayNEFbaPu+XHjk55x1r6B/bQ8RW3i79njwN4ntdvlaneJcbR/CzWsm5fwbI/CqlSgqkbR0egKTcXqej+EfiR8UNP+G/inxr8TfDekaVZ2OmJeaQbRwRcsysQrASMRkmIdvvGuc/Ze/aD8QfEXxzdeF/FlppNrLJZG4sWs4nj3uhG9TuZs/Kdwx/dNYX7Xnil7H4AeCPClq5+0a5BayyKvJaGGFDjHvI0f5V4xf+Jb3wf498A+LofBGt+GE0G0tbK4+3QugvvKyJXBKLy0bsCOT0qYUVODdtXt8gc+VrU+o/il8YPE3hf9orwp8PbC10t9I1YWpuZZonMy+bK6NtYMAMBRjIPeqfhT40+LPiJ8crnwt8P7LSX8I6awN/qtzC7syKSGZCHAG9gVQYOQCx44ryP9rvT7jxb+0j4V0vQr2OObV9KsobO5LlUHmyyhWJHOMHtXX/ALD/AIltfDereIPhNrumw6Z4hgvJJ0crh7koNrxMe5QDcuOCpJHTJl0oqlzJa2/pjUm5WPQf2qfjRqXwpttCt9As9PvNT1KSV3S7V2VIUABOFYHJZgB9DXXfs+fEI/E34ZWPiW4it4L/AMyS3voYM7I5kPO3JJwVKsMn+Kvlj4y+NYdW/a3bU5tB1DxLpXhci0FhZRl3kMatvOMEBfOkOT/sgVtfsI+Jm0T4h+IfAN1DdWUOoRm7s7a6UrLHJF1RgcfMYmBPH/LOiVBKje2u41P3/I+zq+Z/Eo2/t++GT/e0U/8Aoi5r6Yr5o8V8ft9+FP8AsCH/ANE3NZYbeXoyqnT1Qvw1/wCT6viB/wBgr/2W0r6Wr5p+G/H7dfj8eukj/wBBtK+lqMV8UfRfkKls/VnCfGD4VeF/inY2Fn4nfUFjsJHkh+yXAiOXUKc5U54FV/if8HfBfxE0fSdN8Q294RpS7LWe3n8uYJtClC2DlThSRjqM0nxv+Kem/DXR4XeD7dqt5uFpaB9oIHV3PZRke5PA7keH2XxQ/aB8Q6fL4h0TSHbSlLN/o2lK0ZA67S2XbHsTXn1MfGjJQV2126H0OB4cxWNo+3vGEHonJ2TfkexWHwL8HW/jjR/GVzea7qOraRFDFaveXokXbEhSPcNoyQDnOck8nmtP4vfCPwl8UV00eJhfq+mmQ28lpceUwD7dwJwcj5VP1FcZ8Afjm3jfVR4a8SWlvZ6wyM1tNBkRXO0ZZdpJKuACepBwemOfcq1pYn2yU4M8/MMtr5fWdDERs9/JrujwzxZpvwq+FnxXg+IOuX2ur4h1K3dFbJmidVjjiYlQvBwF79STXnumX37OWl3niafTtT8UWsfiW1mtdQto43EPlytuIRdvylTnb1xkjoavftz/APIX8Kf9e91/6FHWR8I/BXwY1jwDYah4v8SwWWsyNKJ4W1ZISoEjBfkPI+UA1wVMdiPbypwa07n12CyDLP7LpY3EKbcm1aNn1fS3kekfBW4+Dup+Fb74T+FX1S/067guJ7iHUImyyPtD/OQMdRjuDzVxv2Z/h0fBo8J+f4gGmf2gdRKi/G5pjEIsk7OQFBwPc1o/B/wD8MdG1i517wFq41K6ihNtIyagLhED4OGC9Cdv864rVv2hfEfhjx23hzxb4UsbRLa5WK7lgnkZvLJ/1iAj5gVO4eo966I4ydKClWlu+mx41TJY43Ezp5bFtRV2pWUvu08j2bxV4D8PeJPh4/gTUIZhozW8VuqRSbXRIipTa2DgjYvOK47U/gB4F1H4c6Z4Cu59bfR9Mu5Lu1H20eYjOGyN237vzsQMd6xPjP8AH+38Ha9a6R4esbPWXNus9zK8xCIHAaNV29SVO4+zLXWXXxHu/Dfwli8a+N9LisbucAwadbud7F+Y4yW6MQCzf3RnuK0jjYpuKltqzjnkWMjSp1ZQ/iO0Vpd/Lcj8S/BHwX4i8QeHdZ1VtVnl8PW9vb2MP2vEWyFty7l2/MSQM884FbnxY+HPhv4meH4NE8TR3TW0FytzE1vN5ciuFZeuDwQxBFfPsv7RvxLu4ZtX03wlpy6RA2JJPsk8qR+zyhgAeR6V6/8AAb4v2nxJgurO5sRp2sWaCSWFH3Ryxk43oTyMHAIPTI5NRSzCFSajFu/Q6cdwxj8FQdapFcq3s07eo7/hRXgpvEvhbxDJNrMt94Ytra209nvMgpAzNHvG35iN2O3AFWPF/wAFfBviT4iWnj6ZtUsNftWidbiwuvKDPGflZgVIJx8p9VGDXktt+1LqMWozR6h4WszBGJAPIuH3s4B2DJGAM4yfTNZek/tSeKo9XV9W0DSZtPLjfFbiSOVV9mZiCceo59qj+1aSfxHUuC81af7td91r6anunwx+D/hL4feItW1/RH1OfUdVBFzNeXIkOC5dsYUYyxyfoKbqXwc8JXvxag+Jxk1S31+F43zBchYnKJ5fzLt5ynynnkV4/wCO/wBqDURqrw+C9Is/sEZAFzqCOzy+4RWG0fUk/TpXffAH43D4g6hNoOs6fDYaukRmiaBiYp0GNwAbJVhkHGTkZ9KuGY051OVS1ehzYnhbMcNhfrNSnaK1equvNr+rdT2ftXzT4r/5P68Kf9gQ/wDom5r6Wr5p8Wf8n9eE/wDsCH/0TdV6OG3l6M+cq9PVB8Ojj9u3x6PXSR/6BaV9LV80/D3j9u/x1/2CB/6BaV9LUYrePovyFS2fqz4q/bBluZPjHMk5byo7C3WDP9wgk4/4EWrrvCVv+0ovhbSxoEtkuk/ZIjZBDZY8naNnUZ6Y68+ten/tCfCOP4jWNvqGm3EVprtkhSJ5c+XPHnPluRyMHJB5xk568eJaTpf7Rvg3Tz4c0m11qOxUlY1gWK4RAT/A/Owc54I/Cvm6lKdKvKT5rP8AlP1TA4+hjsro0abpKdPRqqtPVGh8L/hD8SrX4saX4o1iwtIYYdSNzezx3cLAHJLjah4JJIwBxmtzxp4Q/aFufF+sXOiazqUely3sr2aJrSoqxFyUAXd8oxjirv7OXwj8ZaH4mbxZ4tvbqwPzOtit2We4kbOXn2nBHJOCSSeTjHP0Z+FdGHwilS1vHW++v5HkZvn9ShjrwdOraKjfl91a3095/enY+P8A9q631a00T4eW2vSPJqsWlSJeO8nmM0o8oOS38Rznmj4Sfs/2vjrwHYeJpfE89i100oMK2IkC7JGT728Zzt9K9J/al+G3izx5qOgzeG7KC4SzhnWYyXCR4LMhH3jz0NeS23wL+M1rCsFtF5ES52pHq6qo+gDYrlq0WsRJypuS/wCGPdy7MoVMopU6WKjRqXbd7bNy0s9t0fRnwS+F8Pwys9TtodZl1MX8kchZ7YRbNgYY4Y5zmvLP23LfwyLfRblm2+JGJVFjA+e1GcmT0Ab7v1YfR3wR+GvxS8K+PoNb8Qwyz2MFtODH/aiyb3MZCrgtjk45PA61j6l8Gvib47+Jw1zxtbW1pY3VyDctFepJ5FuvSKMA56DaD6nJ71vUcp4f2cKbV9PTzPKwcaNDN3jMRjIyUVdtNLmdmuVJb6LX5dzzX9nuDw1d/FjR4vFUmLUyZt1cAxyXAx5Svn+En8yFB4Jr6q/aG8faJ4I8L2w1PRLXXLq+kZbSzuUVosqPmd8g8DcBwMknHHJrzP46/APVdS8Uwax8P9PtVgniC3NqJlhWF0AAZc44YAZx3BPer/xC+GXxC8f/AAx0RdbtoIfFehNJCA90jLfwsF+fcDhX+UZzgEgnIyKijCtQpzpqOvR9zpzDE5dmmLwuNqVrQ2lFuzjvbzs3o32s9tuX0fxH8YfEPw41Kbw74U8O6P4Re2uTILe1SGNo8N5pQM5LH73IHWsn9i0n/hbN2AeDo83/AKMirU8HeAPj3deHG8DXFxLoXhsh1l86SE/Kclo1KkuQxJ4yBycnFdJ+zV8J/G3gj4gz6v4h02C3tH06SAMl0kh3l0IGFOeimopwqSq05NPTe/8AWx1YzFYKjgcXRjUp3l8Ki9Wul295d7bfM8W+C1na3/xv0G1vYI7iBtTJaORcq2NzDI78gV6H+21ZWkHjDQbqG3ijmuLBxK6KAX2v8ucdcZNWfhV8FfiDoHxW0jxBqmlW0VhbXrSyut5GxCkNzgHJ6iux/ah+Gni7x3rei3PhuwhuYrS1kjmMlykeGLgjhiM8CphQqfVZxcdbmmIzbCPPcPVVZcig03dWT10f4fgTfB3QtJuP2VJlk0+2c3lhfSzlowTI4aQKxPqNq4PbArxT9k4n/heOjc9YbnP/AH4evpn4Y+FNb0P4Dx+FNRtkj1ZbK7iMSyqy7pGkKjcOOdw+leSfAH4PePfCXxS0vXtc0qC3sII5lkdbyNyC0TKOFJJ5IredGfNRajta/wCB5uFzLD+xzOM6q99y5dd7823fpsfUlfNPiv8A5P68Kf8AYEP/AKJua+lq+afFf/J/fhT/ALAjf+ibmvoMNvL0Z+bVenqg8Acft4eOR66OP/QLSvozWNRstI0u51PUZxb2lrGZZpCCQijqcAE185+Av+T8fG//AGBx/wCi7WvpajE/FH0X5CpbP1Z5/wD8Ln+Gf/Q0Qn6W05/9kp8Hxi+G888cEXiWJpJXCIPss/LE4A+5613v4n86PxP51len2f3/APAL97ueI/tbaXrNn8P9T8c6N408SaLPo9oipZ6fd+Tbzs0yjc4HJOGxwewrz74q23iPwT+zbpeu2Xj/AMY32oa1f6bcSTT6ixlhDwsWjiZcEKSehzkgV7f8c5fAupeCb7wh428U22hW2rRqC32hEm2q6tlQwPGVxnGK89+IWu/AnxZ8OtM8C6p8TIbex0025intZwJiYE2Lk7CORycDr0rsoc/JH3W1ft0MpuN3rqZ/h2x8a/8ACpvHE/gy4+KMPiF4oYrNfGUqJIADl2tieAxQsMk9Qvesj4ISnVfEOq+BtS8ZfEzw9q1/opWfStaYmVZgQXurW4JypHOF2jgnk44tWl78Bf8AhGtd8Oa78Z9b8S2OsRRxyrqmpSTNbmNiyvERH8rZIz1zgZGKk+Het/ATwf4n/wCEnufi5f8AiXV4rT7Da3OrTySm1g/uIBGMfU+p6ZNU1LlkuV/cJNXWv4jfgL4a1rVPi94ytdQ+Ivja6tvB2swxWsE2qM8d0vz5E4Iww+UcDFdT+1TF46eXw0+hReJLnwzHLK2uW/hy48q/kGBs24+YqPmPGR69iKvgn4h/AXwn4n8U+INO+IqTXXiW7W7vEmWQpGy7sBAIwQPmPUmqHxS8ZfAXx5faXq0nxRudC1rSS/2LUtLeaKaMP95TmMgg/nyexIqbTdVScXb08v8AMfuqNrnC+MPGd5/wzfps/hzx94v1KaHxdHZTS3ANtqdvGY3P2VyrEuRwQSTkkDjGBteJLrWdB/Zx8ca1p2pfFPTb4XVnHC/iucx3MeJUy0BXBCMHIb1xTLlf2aZvh8ng8/E6+SM6sNYuNQEkhu7m62ld7uYiOjdgOmeuSbL6j8BrjwPr3hLVfjd4j1ey1owGWXUbuSeWDyn3jyi0WFyevBzgVp2tF7328yfmQfs++IvEV/8AFZ9P8PeJfGOs+HbfQjLrq+IXy1tdshKeVu+YAkDHqN3UAGuOufF/i2T9mTwlqDeJ/Ez3114wltZ7i0vZDdyxYceWrZyx/uqeM4r1Ky8Wfs/WXj608Z2HxJe11CPSl0u4jTeIr6FU2qZQYslgAuCCPurXPSW37OMvw503wQnxWvYbHTtUfVILmOXbcCZgw+95OMDdkYAOQOaad5X5H06eoPa1zYFh49/4UT4nk8C3HxLi1ua+iQR+KplS+EKhfM+zHjGQ2OuSQ2OcVofsva5bt4y1vw+/iLxzFdpZpM/h3xVHvmt2BAaaOYnLKSfu7V+8DzjNZSn4D3/g3VPC2s/GLV9ettQniuEn1LVHkntJI87WhYoAvU5BBBrtfgR4d+HVt4n1HxDoXj+88beI5rVbea8v79Zp4rcEYVVABC5C5PPQDjvnOLVOXNF/d6DjJcySa+86iX4yfDeKV4pPE0SujFWH2Wfgg4P8FN/4XP8ADP8A6GmEfW2nH/slegfn+dH4n864r0+z+/8A4BtaXcq6TqFnqumW2pafMJ7S6iWWGQAgOjDIOCAfzr5z8Vf8n9eFf+wIf/RNzX0tXzP4mOf2/fDA9NFP/oi5rXDby9GTU2Xqh3gX/k/Lxt/2Bh/6Lta+l6+aPA3/ACfp4099GH/ou1r6WoxO8fRfkKls/VhQ3Q0UVzGp+dP7UmqXdx8dvFSTTO/k3SwpuP3UWNMKPb/GvPfC40+78U6Tba1cNBpct9Cl7KGxshMih2z2wuee1fenxe/Z38F/EXxI3iS7u9S0rUZVVbqSzZNtxtGAzK6kBgABkY4AzXCW37Lnwm/tY6XN4g8Uy3AwAwuIQrN/dBEfWvehmUPZKLvorHmvCNTcvM8u+OWm+JrKDWre5+HvhrSvClnq8MOi6lBaxQSmAtiPyXVg1yJEwXJDYznjt2H7TOmaf4b0LUNb07wzpNjPpHiO3+wPd6FBbRywmEkxw7ci8j3csZAMdMcV35/ZJ+GTxxpLqfiuVIxiNW1FCE+g8vj8KdL+yV8L5cGW98USEdC+pKcfmlcn1qF467eX/BOn2T10Pmr9pbV1bVtD0u30fQ9PgOh2OoubDTYrd3mmg3PuZACVzyF6CvYNL8N+AEtfB2vX2k6YH8JaTp/9rWhgTGpSahDGtszjGHIlZ8ls9K7Vv2SPhYxy114mY4xzqKnj/vivHPix4N+APw78XS+GtVX4h3d5FBFM7Wl7AyAMCVXLgHIAz04yKuNWNVKEG9CXDkblIntfD91pq+Nm+HvhLR/EPim18b3NjcWlxYRXRtNOBJi2QvwsbPlWcdAMcYyHf2BoFp4w+KTfDbQtJ1zxDpslkNJ054Uu44EcD7a1vC/yyFHyo4O0dK1vgf8ACj4JfFOLVrrQf+E7spNOeOO4N3qMSu4kDEEFAcj5TnNeiRfslfC2GRZIrrxPG6/dZNRCkfQhKmVeMG1Ju/p6b6jjTuk0eReBtH8Nz6/8RT8VfDujeHoLVdHkvYNMRXS0Z7hQwXazeVvJAkCkbQWGBipPAmk6pH8TvH9prPge2fUkmto4J9J0i2vYtNiaQ7GjsnI8yCSPbmRQWUckgkmvWP8Ahkj4W/N/pficbzlv+JivzfX5OaVf2TPhoknmxar4tikC7Q6akoYD0z5fT2pPFQd9d/L08/Ifsn2Pjb4n2baN8RvEOlrJpzC21CWMf2cpS2HzdI1JJVRnG3JxgjJxXVfsx6rd23x08JLBO6GW+EL7T95GRgwPsRX0ff8A7I3wvgt5LiTXvEtrFGpZ5JLyDagHUkmPAFdF8EfgR8NPCOtp4u8Patc+IrmLclrcy3UU0UBIwxXywAWwSMnOAeMV1SzKHsnFN7WMFhHzps9tHQUUUV4R6AV8y+JP+T//AA1/2Bj/AOiLivpqvmXxJ/yf/wCGv+wMf/RFxXTht5ejM6my9UP8Ecft7eMx66MP/RVrX0vXzR4M4/b48Ye+jD/0Va19L0YrePohUtn6sRmVQWYgADJJPAFYWveJINLltyixXUMmd/lyguvQg46YxmsL4g6lOL2O0tb5vKMX72ONhjOT1I/l/jXHAYPAFZRhfVltnTeJPFM2pwvaW8YitXC7tw+ckckZzjGab8P4El19WMro0UZdQq53diCe3WudrvPh/Y6hZS3IurAwJIikSPwxOeBj06mqeiBbnXUVDeXdtZw+ddTxwx5xuc4GfSqK+IdFZto1GAH3JA/MisrMo1DnFfnR+0T/AGx4u+PHi+40nS9Q1IQX32QfZbV5tvkosePlB7qa/RSGWKaMSQyJIh6MrAj9K/PT40/EfxP4h+MOvWul+KdWs9HTUZbe1t7W9eGELH8pYKhAyxQsSeTmu/Lubnk49jmxNnFJnoP7AM97pnxA8VeH7+2uLOa402K58m4iaN/3UpXO1gD/AMta+za+Pv2GvH+uan421Xw34g1y/wBTWbThcWRvbhpmiMbgOqMxJAKuCRnHyV9dXl7Z2a7rq6hgHbe4GaxxikqzuXQacFYnryzxB8dPCel+IdR0Sz0fxVr8+mzG3vJdH0eS5hhmA5jLggbh3xXpFlqen3rlLS8hmcclUbJx9K8S+Dur3mhfDfxvqOnW0dzd/wDCdX8EUcm7aWlvI4gTtBY435wOTjFZQine5o3Y8T/ao+OOqa7rmrfDubR7WDR9N1ePzsXLrLeRxcmOTsFYnPHIIHpXJ+CPjwvw+8beINZ8EeE7DT9D1ZYcaLJeu0UBjABdWH8TfN2xz7V9M+H/ABTpfiXWdU1fXvB3h+TStOsXur29OgTPd3j7vLCxRyJ5hEZR1ckElhtUYUmpF+InwRVgy+C7pWU5BHgmfIP/AH5rsVSMY8nIY8rbvc3PEPx38M+Hb6e31vw74wtbe2Ki41BdGkezQEA7vNHVeeoH4V6jYXdtf2MF9ZzJPbXEaywyocq6MMqwPoQQa8k8c/EHw/42+DfxAi0WPVla00C5aT7bpc9qMNE4G0yKA3Q8Cuv+Bv8AyRjwX/2ArP8A9ErXHKKUb2szZPWx2VfM3iYY/b98M++in/0Rc19M18zeJ/8Ak/7wv/2BT/6Iua0w28vRk1Nl6oXwhx+3z4u99FH/AKKta+l2IVSxOABk180eFDj9vvxUPXRR/wCibavpijE7x9EKls/VnkfiCezuNYuJ7BCkDkFRs284GePrmqGa6P4g6aLPWBdIqrFdAtgdnH3vzyD+dc0DzUrVFG74Q0iHV7yWOS5aExKrqExuPPv2/wARXRfGLxnB8PvhtrPiuVI5ZLKD/R4nOBLMxCxqcc4LEZx2BrlfDutTaNPJJDDHKZAobf2APOPrXCfGW/ufiH8R/Afw2utn2Lzm8Q60iD5VtYs+Wjf7wD/99rVQhzTV9hN2Wh6p8Pr3XvEmm6BdeKYrWPUVsVvryG3jKRxSS8pHhiTlUK5yeua7t4YXXa8UbD0KA1j+EF3Wc2oTYWW+lMuCei9FH5VuVhN3ZaWhjajoaGCd9HnOl3rxOscsa5QMQQCydGAOD2r4U+BSz/Dv9oS70XxRoFpqd7bw3ltMtxyI3SJpvOQkHO5Y8Akfdkr9BK+a/wBo/wAGrY/GPw94/tosQ3WmajZ3zKOksVhcNGx9ym4f8AFdeDqpc0H1RjWje0l0PI/2P9G1nxR8eX8X6RbQaXpmnvNd3kcanyo0nDhbZB/wI49AmfQV9wWmjadbsZDbrNM3LSzfO5P1Nebfsn+B/wDhCPg1pUNzD5epaog1C9yPmDSKNiH/AHUCjHrmvWajGVvaVXbZaFUYcsTD8RxLZm01O3VImgl2SMqDhH+Ukjvg4NeMfD/VbOb4S+MdMvfDVidctPFD22sadHNOsMt5LdRBZ0wWkRWJWQBSeVO3HFe9ajHBdWc1nM6ASoUOSO4r56vrWy0f48aemsQl9D8fWS6dfqJGTbqlmwML7kIIZgEwQQcmopWaaKnoanwt8X6db6xrGrW+jwWmkWGnGXUNQVdQubi6AkISOBJh5m2N/NEny/f+UD5WNdN/wvz4df8APbxF/wCE9ff/ABqoPBl//ZOt2up2nhKK30/WdSl0db6TXri6ugsL3G0mOVCFUtE5wr/xg8mtnQPjL8Ptc1Q6bp2rXzTiOWVzNpd1DGiRqWdmd4wqgAHqac0m27MI9EjA8c/ELw143+DfxAh0GTUme00C5aX7VptxbDDROBgyooPQ9K6/4Gf8kY8F/wDYCs//AESteC/ED9o+LXDqHh6x8JRX+gXsb2kouriRJrmJwVONnMeQeOpr3D4G+INH1fwNa6Xpen3ukyaHHHp9xpt6SZ7UooCqxIBYFQMNgZ54BzXHTxlGreEHrc9nG5Bj8DTVavC0X5rT1XQ7yvmbxR/yf74X/wCwKf8A0Rc19M18zeKP+T/fC/8A2Bj/AOiLmu3Dby9GeLU2Xqg8MHH7fvif30Yf+iLavpmvmTw3/wAn/wDiT/sD/wDtC3r6boxW8f8AChUtn6swPG2iz6xZQ/ZSnnQuSAzYDAjkfXpXmUqPDM8Ug2vGxVh6EHBFe2CsvWtB07VlH2iLZICD5sYAf6Zx0rGM7GjR5hpMEFzfxRXMohgJzK+cbUAyxz24B614f8O/i38P7Txp478c+KtTvLe+1mdbLTLa2tGleHT48bRnhRuCxjGf4T619cX+g6KPCd7o16pTTJraSO7YymNmiYHflxgjjOSCOK+Hrf4hTSanc2nwu+EPhhbRZ3W0nTQ5NQumjBIRmZi2CRg/jXZhkpqSt+hz1pclj01/2ifhEHwlt4yl/wBtbWAD8vMrY8PftAfC64nEdt4w1nRXJ+UajYNsz7mMsAPqK4Cz1P8AawvVH9neH7yxi7INFsrYD8HUGnXlp+1FKmdd8CaXrsI+9Fe6Pp04Yf8AACG/WtHSp+X/AIF/wBKpL+kfUXhXxpbanYLexX+n6vp3H/Ew06ZZUT/fC8r+IH0rC/aP1q40j4d2moacLSV5dXsYMzQJOhjmlEb4DAj5kdlz6Ma+U5tQvvCuqrq2tfDTxN8NNVXprHhtZUtz/wBdLaYmN09VWRfpXWeLfjDp/iT4Xw6Jq+o6bJdxazp91DfWW5ba6iS4VpG8thvgkUfM0RGOrISMisvq1pJx1Roql1qfX+q6lFp0SosTT3D5EMEYyzY/kPevJPH3xY8K6FPJB4p8d6dpsq5zp9iWuZ19mWLOD/vEV4z8V/jLD4t1i4sYdR1uPSZ2Kw6NoIxqWopng3E+D9niI6RIGfBywBNYegaT8VEhX/hAvgDpWgQnmO4vdLFzdH3Mt43X6KB7VMMPZXkN1Ox3c37RHwijfAPi68/6aR2MKD6/NJmsP4o/F34ZeL/hzcWWgavq9nr9heQanpH2yx2lbmI9A6FgNykjnAyBUUr/ALXdou9tHn8sf8s4dO01l/75UVz2t+N/iZpqsvxC+FWhahERh31Xwt5X5SxhQPqK6I0o3TX5/wDAOepVaWv5H1D8OIfh1rHh/QPiEtvaWN1fhr5POvnWOO6bcJ9sbPsDB3kBwO59a3/iLc6V4j8Ca5oNhr+mC7v7GW3gzex4LspCg/N3OB+Ncn8O/A3wq8ffCHQpU8KWc2jXDG/jsZJpJEtLlhsmVCWyoDBgVzjPOKv/APDPfwZ/6EDS/wDvqX/4uvPqRhK8ZXO3D1Z0pRqR3VmfN2k+J/Cvg7To7iTwbLZ/EHSVNmizg/ZlcHi6dG585eRjoTg/T2X9jzR/EP2DxD4w157pjrk0Zie4J33GzeWl56gl8A+x7V7DF4Q8MJBawyaFY3QtEEcD3cQuJEUdAHk3Nx2ya21CqoVQAAMADtXmUcG6c1Jy0W2lvmz6vMuJIYvCyowpWlO3M3Lm0TvaN9lfUWvmXxQf+M/vDH/YGx/5Aua+mq+YfFJ/4z/8Mf8AYJ/9oXNexhd5ejPkKuy9UV729i8Ift6SXuuMLe01/Tkhs534TLxIijPvJCU+rCvqYc15v8efhJovxW8Ox2l3KbHVbPc1hfom4xE9UYcbkOBkZByAQcivItNg/a08FQjRrO20nxXZQDZBdTyxyttHT5meOQ/8CyferajXjFqSTStqTdwb00PqWivmQ+KP2uj/AMyHoA/CL/5IpP8AhJ/2uv8AoRdB/KH/AOSKn6q/5l94/ars/uPpmeGG4gkgniSWGRSjxuoZWUjBBB4INNtba3tIFgtYI4IkGFSNQqj6AcV80f8ACTftd/8AQjaB+UP/AMkUn/CSfteHp4I0AfhD/wDJFH1V/wAy+8Pars/uPp3A9KMD0r5j/wCEi/a9/wChK8P/APkD/wCP0f8ACRfte/8AQlaB+UH/AMfo+qv+ZfeHtV2f3H026q6FGUMpGCDyCPpXiHxQ/Zm8A+NdeOtwSXvh+7lAFwunLGsU2P4thUhW9SMZ6kZ5rk/+Ej/a8H/Mk+Hz+EP/AMkUo8U/tdDg+AtAP4Rf/JFVCjODvGaXzFKcZaNP7j2z4XfDjwp8ONATSfDdgI+pmu5QGuLhj1Z3wCfoMAdhXX4FfMy+IP2vJOR4L8OR/Uwj/wBr0v8Abf7X3/QoeGv++oP/AI/UvDybu5r7xqoktn9x9MYHoKCARgjIIwRXzP8A25+19/0KHhr/AL6g/wDj9H9uftff9Cf4b/76g/8Aj9L6s/5l94/aLs/uPpGys7SyiaKztYLaNnLlYowgLHqcAdT61PXzP/bv7X3/AEJ/hv8A76g/+P0f27+19/0J/hv/AL6g/wDj9H1Z/wAy+8PaLs/uPpig18zf2/8Atejr4N8OH8YP/j9H/CQ/teDr4K8On8Yf/kin9Vf8y+8XtV2f3H0z0r5Y0+8h8Y/t5pfaKwubPw/p7w3U6cruSJ0bn/rpME+qmnanbftaeM4Tot7DpHhWynGye6glijO09fmR5JB/wHB969e+A/wl0X4VeHJLOzlN9qt4VbUL902mUjOFUc7UXJwMk5JJJJqko0Iybkm2raCu5taaH//Z" alt="Karnataka e-Exam Test Series">
+  <div class="t"><b>Paper-2 ಕನ್ನಡ (Communication) · PYQ CBT Mock 1</b><span>Karnataka e-Exam Test Series · CBT Mocks</span></div>
+  <div class="timer hidden" id="timer">40:00</div>
+</header>
+
+<!-- START -->
+<section class="start card" id="startScreen">
+  <h1>ಕನ್ನಡ PYQ – <span>CBT Mock 1</span></h1>
+  <div style="color:var(--muted)">KEA ಮೂಲ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ: 27.04.2026 · HK – ಸಣ್ಣ ಕೈಗಾರಿಕಾ ಇಲಾಖೆ (ಕನ್ನಡ ಭಾಗ)</div>
+  <div class="meta">
+    <div><b>35</b><small>ಪ್ರಶ್ನೆಗಳು</small></div>
+    <div><b>40</b><small>ನಿಮಿಷಗಳು</small></div>
+    <div><b>+1</b><small>ಸರಿ ಉತ್ತರಕ್ಕೆ</small></div>
+    <div><b>−0.25</b><small>ತಪ್ಪು ಉತ್ತರಕ್ಕೆ</small></div>
+  </div>
+  <b>ಸೂಚನೆಗಳು (Instructions)</b>
+  <ul>
+    <li>ಆಯ್ಕೆಯನ್ನು ಒತ್ತಿ, ನಂತರ <b>Save &amp; Next</b> ಒತ್ತಿ. Tap an option, then Save &amp; Next.</li>
+    <li>ನಂತರ ನೋಡಬೇಕೆಂದರೆ <b>Mark for Review</b> ಬಳಸಿ. Use Mark for Review to come back later.</li>
+    <li>ಬಲಭಾಗದ ಸಂಖ್ಯೆಗಳನ್ನು ಒತ್ತಿ ಯಾವುದೇ ಪ್ರಶ್ನೆಗೆ ಹೋಗಬಹುದು. Use the number palette to jump to any question.</li>
+    <li>ಸಮಯ ಮುಗಿದಾಗ ಪರೀಕ್ಷೆ ತಾನಾಗಿಯೇ ಸಲ್ಲಿಕೆಯಾಗುತ್ತದೆ. The test auto-submits when time is up.</li>
+    <li>ಸಲ್ಲಿಸಿದ ನಂತರ ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ ಸರಿ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ ಕಾಣುತ್ತದೆ. After submitting, you'll see every answer with an explanation.</li>
+  </ul>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <button class="btn primary" id="startBtn">ಪರೀಕ್ಷೆ ಪ್ರಾರಂಭಿಸಿ · Start Test</button>
+    <a class="tg" href="https://t.me/KarnatakaeExamseries" target="_blank" rel="noopener">✈ Join Telegram</a>
+  </div>
+</section>
+
+<!-- EXAM -->
+<section class="exam hidden" id="examScreen">
+  <div class="card">
+    <div class="qhead"><b id="qnum">ಪ್ರಶ್ನೆ 1</b><small>+1 / −0.25</small></div>
+    <div id="qbody"></div>
+    <div class="actions">
+      <button class="btn ghost" id="prevBtn">◀ Previous</button>
+      <button class="btn ghost" id="clearBtn">Clear</button>
+      <span class="sp"></span>
+      <button class="btn purple" id="markBtn">Mark for Review &amp; Next</button>
+      <button class="btn primary" id="nextBtn">Save &amp; Next ▶</button>
+    </div>
+  </div>
+  <aside class="card side">
+    <h3>ಪ್ರಶ್ನೆ ಪಟ್ಟಿ · Question Palette</h3>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--ans)"></i>Answered</span>
+      <span><i class="dot" style="background:var(--notans)"></i>Not answered</span>
+      <span><i class="dot" style="background:var(--nv)"></i>Not visited</span>
+      <span><i class="dot" style="background:var(--mark);border-radius:50%"></i>Marked</span>
+    </div>
+    <div class="pal" id="palette"></div>
+    <div class="submitwrap"><button class="btn red" style="width:100%" id="submitBtn">ಸಲ್ಲಿಸಿ · Submit Test</button></div>
+  </aside>
+</section>
+
+<!-- RESULT -->
+<section class="result hidden" id="resultScreen">
+  <div class="card score">
+    <div style="color:var(--muted)">ನಿಮ್ಮ ಅಂಕ · Your Score</div>
+    <div class="big" id="scoreBig">0 <small>/ 35</small></div>
+    <div class="stats">
+      <div style="background:var(--ans)"><b id="sC">0</b>ಸರಿ · Correct</div>
+      <div style="background:var(--notans)"><b id="sW">0</b>ತಪ್ಪು · Wrong</div>
+      <div style="background:#8a94a6"><b id="sU">0</b>ಉತ್ತರಿಸದ · Skipped</div>
+      <div style="background:var(--mark)"><b id="sT">0</b>ಸಮಯ · Time</div>
+    </div>
+    <div style="font-size:13px;color:var(--muted)">Q25 ಕ್ಕೆ KEA ಗ್ರೇಸ್ ಅಂಕ ನೀಡಿದೆ – ಎಲ್ಲರಿಗೂ +1. KEA gave a grace mark for Q25, so everyone gets +1.</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+      <button class="btn ghost" id="retryBtn">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ · Retry</button>
+      <a class="tg" href="https://t.me/KarnatakaeExamseries" target="_blank" rel="noopener">✈ Join Telegram for more mocks</a>
+    </div>
+  </div>
+  <div class="filters" id="filters">
+    <button data-f="all" class="on">ಎಲ್ಲಾ · All</button>
+    <button data-f="wrong">ತಪ್ಪು · Wrong</button>
+    <button data-f="skip">ಉತ್ತರಿಸದ · Skipped</button>
+    <button data-f="right">ಸರಿ · Correct</button>
+  </div>
+  <div id="review"></div>
+</section>
+
+<footer>
+  © Karnataka e-Exam Test Series · CBT Mocks · <a href="https://t.me/KarnatakaeExamseries" target="_blank" rel="noopener">t.me/KarnatakaeExamseries</a>
+</footer>
+
+<script>
+const L = (rows1, rows2, h1='ಪಟ್ಟಿ I', h2='ಪಟ್ಟಿ II') => {
+  let r = `<table class="lists"><tr><th>${h1}</th><th>${h2}</th></tr>`;
+  for (let i = 0; i < Math.max(rows1.length, rows2.length); i++) r += `<tr><td>${rows1[i]||''}</td><td>${rows2[i]||''}</td></tr>`;
+  return r + '</table>';
+};
+const S = (items) => `<table class="lists">${items.map(x=>`<tr><td>${x}</td></tr>`).join('')}</table>`;
+const PICK = 'ಕೆಳಕಂಡ ಆಯ್ಕೆಗಳಿಂದ ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆರಿಸಿ.';
+
+const Q = [
+{ q:`ಈ ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಸರಿಯಾದ ಸಮಾನಾರ್ಥಕ ಜೋಡಿ/ಜೋಡಿಗಳನ್ನು ಗುರುತಿಸಿ.` + S(['a. ಸೊಣಗ – ಎತ್ತು','b. ಸಾಮಜ – ಆನೆ','c. ಉಕ್ಷ – ನಾಯಿ','d. ಮಹಿಷ – ಕೋಣ']) + PICK,
+  o:['a ಮತ್ತು c ಸರಿಯಾಗಿವೆ','b ಮತ್ತು d ಸರಿಯಾಗಿವೆ','b ಮತ್ತು d ಸರಿಯಾಗಿವೆ','c ಮತ್ತು d ಸರಿಯಾಗಿವೆ'], a:[1,2],
+  note:'ಮೂಲ ಪತ್ರಿಕೆಯಲ್ಲಿ ಆಯ್ಕೆ (2) ಮತ್ತು (3) ಒಂದೇ ರೀತಿ ಮುದ್ರಣವಾಗಿವೆ; ಎರಡನ್ನೂ ಸರಿ ಎಂದು ಪರಿಗಣಿಸಲಾಗಿದೆ.',
+  e:`<b>ಸಾಮಜ = ಆನೆ</b>, <b>ಮಹಿಷ = ಕೋಣ</b> (buffalo) – ಸರಿ. ಸೊಣಗ = <b>ನಾಯಿ</b>, ಉಕ್ಷ = <b>ಎತ್ತು</b> – a ಮತ್ತು c ಯಲ್ಲಿ ಅರ್ಥಗಳು ಅದಲುಬದಲಾಗಿವೆ.<br>ಆನೆ: ಗಜ, ಕರಿ, ಹಸ್ತಿ, ದಂತಿ, ಕುಂಜರ, ಸಾಮಜ, ದ್ವಿಪ · ನಾಯಿ: ಶ್ವಾನ, ಸೊಣಗ, ಕುಕ್ಕುರ · ಎತ್ತು: ವೃಷಭ, ಉಕ್ಷ, ಬಸವ.` },
+
+{ q:`ಈ ಕೆಳಗಿನ ನುಡಿಗೀತೆಯ ಸಾಲುಗಳನ್ನಾಧರಿಸಿ ಕೊಟ್ಟಿರುವ ಆಯ್ಕೆಗಳಲ್ಲಿ ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿರುವ ಗುಂಪನ್ನು ಗುರುತಿಸಿ.` + S(['a. ಪಾರಸಿಕ ಜೈನರುದ್ಯಾನ','b. ಸರ್ವಜನಾಂಗದ ಶಾಂತಿಯ ತೋಟ','c. ಹಿಂದೂ ಕ್ರೈಸ್ತ ಮುಸಲ್ಮಾನ','d. ರಸಿಕರ ಕಂಗಳ ಸೆಳೆಯುವ ನೋಟ']) + PICK,
+  o:['a, b, c, d','b, d, a, c','b, d, c, a','d, b, c, a'], a:[2],
+  e:`ನಾಡಗೀತೆ "ಜಯ ಭಾರತ ಜನನಿಯ ತನುಜಾತೆ" – <b>ಕುವೆಂಪು</b>. ಕ್ರಮ: ತೋಟ (b) → ನೋಟ (d) → ಹಿಂದೂ ಕ್ರೈಸ್ತ ಮುಸಲ್ಮಾನ (c) → ಪಾರಸಿಕ ಜೈನ (a).<br>2004 ರಲ್ಲಿ ನಾಡಗೀತೆಯಾಗಿ ಘೋಷಣೆ · ಅಧಿಕೃತ ರಾಗ: ಮೈಸೂರು ಅನಂತಸ್ವಾಮಿ · ಅವಧಿ 2 ನಿ. 30 ಸೆ.` },
+
+{ q:`'ಹೆಣ್ಣು ಮಮತಾಮಯಿ, ತ್ಯಾಗಮಯಿ, ಸಹನಾಮೂರ್ತಿಯಾಗಿದ್ದಾಳೆ.' ಮೇಲಿನ ಸಾಲು ಯಾವ ವಾಕ್ಯಕ್ಕೆ ಉದಾಹರಣೆಯಾಗಿದೆ?`,
+  o:['ಸರಳ ವಾಕ್ಯ','ಸಂಯುಕ್ತ ವಾಕ್ಯ','ಮಿಶ್ರವಾಕ್ಯ','ಸಂಕೀರ್ಣ ವಾಕ್ಯ'], a:[0],
+  e:`ಒಂದೇ ಕರ್ತೃ (ಹೆಣ್ಣು), ಒಂದೇ ಮುಖ್ಯ ಕ್ರಿಯಾಪದ (ಆಗಿದ್ದಾಳೆ) → <b>ಸರಳ ವಾಕ್ಯ</b>. ಅಲ್ಪವಿರಾಮಗಳನ್ನು ಎಣಿಸಬೇಡಿ, ಕ್ರಿಯಾಪದಗಳನ್ನು ಎಣಿಸಿ.<br>ಸಂಯುಕ್ತ = 2 ಸ್ವತಂತ್ರ ವಾಕ್ಯ + ಮತ್ತು/ಆದರೆ/ಆದ್ದರಿಂದ · ಮಿಶ್ರ = ಮುಖ್ಯ ವಾಕ್ಯ + ಅವಲಂಬಿತ ಭಾಗ (ಯಾರು…ಅವರು).` },
+
+{ q:`ಎರಡು ಅಥವಾ ಅನೇಕ ವ್ಯಂಜನಗಳು ಸೇರಿ ಆಗುವ ಅಕ್ಷರವನ್ನು ಹೀಗೆಂದು ಕರೆಯುತ್ತಾರೆ.`,
+  o:['ಸಜಾತೀಯ ಅಕ್ಷರಗಳು','ಸಂಯುಕ್ತಾಕ್ಷರಗಳು','ವಿಜಾತೀಯ ಅಕ್ಷರಗಳು','ಗುಣಿತಾಕ್ಷರಗಳು'], a:[1],
+  e:`<b>ಸಂಯುಕ್ತಾಕ್ಷರ</b> = ಒತ್ತಕ್ಷರ (ಅಕ್ಕ, ಪುಸ್ತಕ). ಇದರ ಎರಡು ವಿಧಗಳು: <b>ಸಜಾತೀಯ</b> (ಒಂದೇ ವ್ಯಂಜನ – ಅಮ್ಮ, ಅಜ್ಜ) ಮತ್ತು <b>ವಿಜಾತೀಯ</b> (ಬೇರೆ ವ್ಯಂಜನ – ಪುಸ್ತಕ, ಸ್ನೇಹ). ಗುಣಿತಾಕ್ಷರ = ವ್ಯಂಜನ + ಸ್ವರ (ಕ್ + ಆ = ಕಾ).` },
+
+{ q:`ತಪ್ಪಾದ ಗಾದೆಯನ್ನು ಗುರುತಿಸಿ.`,
+  o:['ಕತ್ತೆಗೆ ಹೂರಣ ತಿನ್ನಿಸಿದರೂ ಹೊಲಸು ತಿನ್ನುವುದನ್ನು ಬಿಡದು','ಎತ್ತ ಹೋದರೂ ಸತ್ತು ಹೋದ','ಕಲಿತ ಬುದ್ಧಿ ಕಲ್ಲು ಹಾಕಿದರೂ ಬಿಡದು','ಎಳೆ ಸಿಕ್ಕರೆ ಹೆಕ್ಕಡೆ ನುಂಗು'], a:[1],
+  e:`ಗಾದೆ ಯಾವಾಗಲೂ ಜೀವನದ ಪಾಠ ಹೇಳುತ್ತದೆ. "ಎತ್ತ ಹೋದರೂ ಸತ್ತು ಹೋದ" ಕೇವಲ ಒಂದು ಘಟನೆ – ಗಾದೆಯಲ್ಲ.<br>ಗಾದೆ = ನಾಣ್ಣುಡಿ ("ವೇದ ಸುಳ್ಳಾದರೂ ಗಾದೆ ಸುಳ್ಳಾಗದು"). ನುಡಿಗಟ್ಟು ಬೇರೆ (ಕೈ ಕೊಡು = ಮೋಸ ಮಾಡು).` },
+
+{ q:`ಈ ಕೆಳಗಿನವುಗಳಲ್ಲಿ 'ಪುನ್ನಪುಂಸಕಲಿಂಗ'ಗಳಿಗೆ ಹೊಂದಾಣಿಕೆ ಇರುವುದನ್ನು ಗುರುತಿಸಿ.`,
+  o:['ಮುದುಕ, ಮನುಷ್ಯ, ಹುಡುಗ, ವಿಮರ್ಶಕ','ತಂದೆ, ಮಾವ, ಸಹೋದರ, ತಮ್ಮ','ಸೂರ್ಯ, ಚಂದ್ರ, ಶನಿ, ಮಂಗಳ','ದಾಸ, ಕವಿ, ಪ್ರಧಾನಿ, ಮಂತ್ರಿ'], a:[2],
+  e:`<b>ಪುನ್ನಪುಂಸಕಲಿಂಗ</b> = ಜೀವವಿಲ್ಲದ ವಸ್ತುವನ್ನು "ಅವನು" ಎಂದು ಹೇಳುವುದು: ಸೂರ್ಯನು ಮೂಡಿದ<b>ನು</b>, ಚಂದ್ರನು ಬಂದ<b>ನು</b>. ಉಳಿದ ಆಯ್ಕೆಗಳು ಸಾಮಾನ್ಯ ಪುಲ್ಲಿಂಗ.<br>7 ಲಿಂಗಗಳು: ಪುಲ್ಲಿಂಗ, ಸ್ತ್ರೀಲಿಂಗ, ನಪುಂಸಕ, ಪುನ್ನಪುಂಸಕ, ಸ್ತ್ರೀನಪುಂಸಕ (ದೇವತೆ), ನಿತ್ಯನಪುಂಸಕ (ಮಗು), ವಾಚ್ಯಲಿಂಗ (ಒಳ್ಳೆಯ).` },
+
+{ q:`'ಬೇಹು ಚದುರ' ಸಮಾಸ ಪದದ ವಿಗ್ರಹ ವಾಕ್ಯವನ್ನು ಗುರುತಿಸಿ.`,
+  o:['ಬೇ + ಚದುರ','ಬೇಹುಗಾರ + ಚದುರ','ಬೇಹು + ಚದುರ','ಬೇಹಿನಲ್ಲಿ + ಚದುರ'], a:[3],
+  e:`ಬೇಹು = ಗೂಢಚರ್ಯೆ, ಚದುರ = ಜಾಣ. ಬೇಹುಚದುರ = ಬೇಹಿನ<b>ಲ್ಲಿ</b> ಚದುರ. ಅಡಗಿದ "ಅಲ್ಲಿ" ಪ್ರತ್ಯಯವನ್ನು ವಿಗ್ರಹ ವಾಕ್ಯ ಹೊರತರುತ್ತದೆ → <b>ಸಪ್ತಮೀ ತತ್ಪುರುಷ ಸಮಾಸ</b>.` },
+
+{ q:`ಸೂಚನೆ: ಸ್ಥಾನ ಪಲ್ಲಟವಾಗಿರುವ ಪದಗಳನ್ನು ಕ್ರಮಬದ್ಧವಾಗಿ ಜೋಡಿಸಿ ಸರಿಯಾದ ವಾಕ್ಯವನ್ನು ಗುರುತಿಸಿ.` + S(['a. ಹೊಟ್ಟೆಗಾಗಿ &nbsp; b. ಮಾಡುವುದು &nbsp; c. ಎಲ್ಲಾರೂ &nbsp; d. ಗೇಣು ಬಟ್ಟೆಗಾಗಿ']),
+  o:['a, b, c, d','c, b, d, a','c, b, a, d','d, b, c, a'], a:[2],
+  e:`"ಎಲ್ಲಾರೂ ಮಾಡುವುದು ಹೊಟ್ಟೆಗಾಗಿ ಗೇಣು ಬಟ್ಟೆಗಾಗಿ" – <b>ಕನಕದಾಸರು</b>. ಗೇಣು = ಕೈಯ ಗೇಣು (hand-span).<br>ಕನಕದಾಸರ ಅಂಕಿತನಾಮ: <b>ಕಾಗಿನೆಲೆ ಆದಿಕೇಶವ</b> · ಜನ್ಮಸ್ಥಳ ಬಾಡ (ಹಾವೇರಿ) · ಗುರು ವ್ಯಾಸರಾಯರು.` },
+
+{ q:`'ಅಡುಕು' ಎಂಬ ಧಾತುವಿಗೆ ಭೂತಕಾಲದಲ್ಲಿ 'ಅಡುಕಿದಳ್' ಕ್ರಿಯಾಪದ ರಚನೆಯಾಗಿದೆ. ಈ ಕೆಳಗೆ ನೀಡಿರುವ ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಗುರುತಿಸಿ.`,
+  o:['ಪ್ರಥಮ ಪುರುಷ ಏಕವಚನ ಸ್ತ್ರೀಲಿಂಗ','ಪ್ರಥಮ ಪುರುಷ ಬಹುವಚನ ಪುಲ್ಲಿಂಗ','ಪ್ರಥಮ ಪುರುಷ ಏಕವಚನ ಪುಲ್ಲಿಂಗ','ಉತ್ತಮ ಪುರುಷ ಏಕವಚನ ಸ್ತ್ರೀಲಿಂಗ'], a:[0],
+  e:`ಅಡುಕಿದಳ್ = ಅಡುಕು (ಪೇರಿಸು) + ಇದ (ಭೂತಕಾಲ) + <b>ಅಳ್</b> (ಅವಳು). ಅವಳು → ಪ್ರಥಮ ಪುರುಷ, ಏಕವಚನ, ಸ್ತ್ರೀಲಿಂಗ.<br>ಪ್ರಥಮ = ಅವನು/ಅವಳು/ಅದು · ಮಧ್ಯಮ = ನೀನು/ನೀವು · <b>ಉತ್ತಮ = ನಾನು/ನಾವು</b>.` },
+
+{ q:`ಈ ಕೆಳಗಿನ ಪಟ್ಟಿ I ರಲ್ಲಿನ ಚಿಕ್ಕ ವಾಕ್ಯಗಳನ್ನು, ಪಟ್ಟಿ II ಅವುಗಳಿಗೆ ಹೊಂದಿಕೆಯಾಗುವ ಲೇಖನ ಚಿಹ್ನೆಗಳನ್ನು ನೀಡಲಾಗಿದೆ. ಸರಿಯಾದ ಹೊಂದಾಣಿಕೆಯ ಆಯ್ಕೆಯನ್ನು ಗುರುತಿಸಿ.` + L(['a. ಮಾಡಿರಿ ಇಲ್ಲವೆ ಮಡಿಯಿರಿ','b. ಆಹಾ ತಂಗಾಳಿ ಬೀಸುತ್ತಿದೆ','c. ರಜತ ಬೆಳ್ಳಿ','d. ಬಡತನ ಅಜ್ಞಾನಗಳನ್ನು ನಿವಾರಿಸಿ'],['i. !','ii. ,','iii. " "','iv. =']) + PICK,
+  o:['a-iii, b-i, c-iv, d-ii','a-ii, b-i, c-iii, d-iv','a-iii, b-ii, c-i, d-iv','a-ii, b-i, c-iv, d-iii'], a:[0],
+  e:`a. ಗಾಂಧೀಜಿಯವರ ಘೋಷಣೆ → ಉದ್ಧರಣ ಚಿಹ್ನೆ " " · b. ಆಹಾ! → ಭಾವಸೂಚಕ ! · c. ರಜತ = ಬೆಳ್ಳಿ (ಸಮಾನ ಅರ್ಥ) → = · d. ಬಡತನ, ಅಜ್ಞಾನ (ಪಟ್ಟಿ) → ಅಲ್ಪವಿರಾಮ ,` },
+
+{ q:`ಸೂಚನೆ: ವಾಕ್ಯದಲ್ಲಿ ತಪ್ಪಾಗಿರುವ ಪದಗಳನ್ನು ಗುರುತಿಸಿ.<div style="margin:8px 0">ಬೀಕರ<sub>(a)</sub> ರಸ್ತೆ ಅಪಘಾತದ ಹಲವು ಘಟನೆಗಳಲ್ಲಿ<sub>(b)</sub> ಅಪಘಾತಕ್ಕೆ ಒಳಗಾದವರ ಪೈಕಿ<sub>(c)</sub> ಜೀವನಮೃತರಾದವರೇ<sub>(d)</sub> ಹೆಚ್ಚು.</div>`,
+  o:['b ಮತ್ತು c','c ಮತ್ತು d','a ಮತ್ತು d','a ಮತ್ತು c'], a:[2],
+  e:`a. ಬೀಕರ ❌ → <b>ಭೀಕರ</b> (ಮಹಾಪ್ರಾಣ ಭ) · d. ಜೀವನಮೃತ ❌ → <b>ಜೀವನ್ಮೃತ</b> (ಜೀವನ್ + ಮೃತ).<br>ಪ್ರತಿ ವರ್ಗದ 2ನೇ ಮತ್ತು 4ನೇ ಅಕ್ಷರ ಮಹಾಪ್ರಾಣ (ಖ ಘ, ಛ ಝ, ಠ ಢ, ಥ ಧ, ಫ ಭ).` },
+
+{ q:`ಈ ಕೆಳಗಿನ ಪದಗಳ ಜೋಡಿಗಳು ಸರಿ–ತಪ್ಪು ಕ್ರಮವನ್ನು ಹೊಂದಿವೆ. ಇವುಗಳಲ್ಲಿ ತಪ್ಪಾಗಿರುವುದನ್ನು ಗುರುತಿಸಿ.`,
+  o:['ಚತುಷ್ಪಾದಿ – ಚತುಷ್ಪದಿ','ತೀರ್ಮಾನ – ತೀರ್ಮಾನ','ನೈವೇಧ್ಯ – ನೈವೈದ','ನೌಕರಶಾಹಿ – ನೌಕರಶಾಹಿ'], a:[2],
+  e:`ಪ್ರತಿ ಜೋಡಿ "ಸರಿ – ತಪ್ಪು" ಕ್ರಮದಲ್ಲಿರಬೇಕು. (3) ರಲ್ಲಿ ಮೊದಲ ಪದವೇ ತಪ್ಪು: ಸರಿಯಾದ ರೂಪ <b>ನೈವೇದ್ಯ</b> (ದ್ಯ, ಧ್ಯ ಅಲ್ಲ).<br>ದ್ಯ: ನೈವೇದ್ಯ, ವಿದ್ಯಾರ್ಥಿ, ವೈದ್ಯ, ಉದ್ಯೋಗ · ಧ್ಯ: ಧ್ಯಾನ, ಅಧ್ಯಕ್ಷ, ಮಧ್ಯ, ಸಾಧ್ಯ.` },
+
+{ q:`ಕೆಳಗಿನ ತತ್ಸಮ – ತದ್ಭವಗಳಲ್ಲಿ ಸರಿಯಾಗಿ ಹೊಂದಾಣಿಕೆಯಾದ ಜೋಡಿ/ಜೋಡಿಗಳನ್ನು ಗುರುತಿಸಿ.` + S(['a. ಚೂರ್ಣ – ಸುಣ್ಣ','b. ಪ್ರವಾಳ – ಪ್ರವಾಹ','c. ಸ್ಫೋಟಕ – ಹೋಳಿಗೆ','d. ಅಕ್ಷ – ಇಳೆ']) + PICK,
+  o:['a ಮಾತ್ರ','b ಮಾತ್ರ','a ಮತ್ತು d','b ಮತ್ತು d'], a:[0],
+  e:`ಚೂರ್ಣ → ಸುಣ್ಣ ✅ · ಪ್ರವಾಳ → <b>ಹವಳ</b> · ಪೋಳಿಕಾ → <b>ಹೋಳಿಗೆ</b> · ಇಳಾ → <b>ಇಳೆ</b>; ಅಕ್ಷ → ಅಚ್ಚು.<br>ತದ್ಭವ ನಿಯಮಗಳು: ಪ→ಹ (ಪಕ್ಷಿ→ಹಕ್ಕಿ), ಯ→ಜ (ಯಾತ್ರೆ→ಜಾತ್ರೆ), ವ→ಬ (ವಸತಿ→ಬಸದಿ), ಕ್ಷ→ಕ್ಕ (ಅಕ್ಷರ→ಅಕ್ಕರ).` },
+
+{ q:`ಗುಂಪಿಗೆ ಸೇರದ ಜೋಡಿಯನ್ನು ಗುರುತಿಸಿ.`,
+  o:['ಆಹಾರ – ಹಾರ','ವಂಧ್ಯಾ – ಬಂಜೆ','ಧ್ಯಾನ – ಜಾನ','ವೃಷಭ – ಬಗ್ಗ'], a:[3],
+  e:`ಎಲ್ಲವೂ ತತ್ಸಮ–ತದ್ಭವ ಜೋಡಿಗಳು. ವೃಷಭದ ತದ್ಭವ <b>ಬಸವ</b> (ವೃ→ಬ, ಷ→ಸ, ಭ→ವ). "ಬಗ್ಗ" ದ ಗ್ಗ ವೃಷಭದಲ್ಲಿ ಇಲ್ಲ.<br>ವಂಧ್ಯಾ→ಬಂಜೆ (ವ→ಬ), ಧ್ಯಾನ→ಜಾನ (ಧ್ಯ→ಜ).` },
+
+{ q:`'ಏತರದು', 'ಅವುದು' – ಇವು ಯಾವ ಸರ್ವನಾಮಕ್ಕೆ ಉದಾಹರಣೆಗಳಾಗಿವೆ?`,
+  o:['ಪುರುಷಾರ್ಥಕ ಸರ್ವನಾಮಗಳು','ಪ್ರಶ್ನಾರ್ಥಕ ಸರ್ವನಾಮಗಳು','ಆತ್ಮಾರ್ಥಕ ಸರ್ವನಾಮಗಳು','ವಸ್ತು ವಾಚಕ ಸರ್ವನಾಮಗಳು'], a:[1],
+  e:`ಹಳಗನ್ನಡ ಪ್ರಶ್ನೆ ಪದಗಳು: ಏತರದು = ಯಾವುದರದು/ಏನು, ಆವುದು = ಯಾವುದು → <b>ಪ್ರಶ್ನಾರ್ಥಕ</b>.<br>ಪುರುಷಾರ್ಥಕ: ಆನ್ (ನಾನು), ಆಮ್ (ನಾವು), ನೀನ್, ನೀಮ್ · ಪ್ರಶ್ನಾರ್ಥಕ: ಆರ್ (ಯಾರು), ಆವನ್, ಏನ್ · ಆತ್ಮಾರ್ಥಕ: ತಾನ್, ತಾಮ್.` },
+
+{ q:`ಪಟ್ಟಿ I ರಲ್ಲಿರುವ 'ಧಾತು'ಗಳನ್ನು ಪಟ್ಟಿ II ರಲ್ಲಿರುವ ಅವುಗಳ ಸರಿಯಾದ ಅರ್ಥದೊಂದಿಗೆ ಹೊಂದಿಸಿರಿ.` + L(['a. ಕೆಡೆ','b. ತೆರು','c. ಕುಂದು','d. ತಣಿ'],['i. ಕೊಡು','ii. ತೃಪ್ತಿ','iii. ಬೀಳು','iv. ಒತ್ತು'],'ಪಟ್ಟಿ I (ಧಾತು)','ಪಟ್ಟಿ II (ಅರ್ಥ)') + PICK,
+  o:['a-iii, b-iv, c-ii, d-i','a-ii, b-i, c-iv, d-iii','a-ii, b-iv, c-i, d-iii','a-iii, b-i, c-iv, d-ii'], a:[3],
+  e:`ಕೆಡೆ = ಬೀಳು · ತೆರು = ಕೊಡು (ನೆನಪಿಡಿ: <b>ತೆರಿಗೆ</b> = ಕೊಡುವ ಹಣ) · ತಣಿ = ತೃಪ್ತಿ (ದಾಹ ತಣಿಯಿತು) · ಉಳಿದದ್ದು ಕುಂದು – iv.<br>Trick: ಖಚಿತವಾದ 2–3 ಜೋಡಿಗಳಿಂದ ಉಳಿದ ಆಯ್ಕೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ (elimination).` },
+
+{ q:`ಕೆಳಗಿನ ಯಾವ ಸಂಧಿಪದಗಳು ಕನ್ನಡ ಸ್ವರ ಸಂಧಿಗೆ ಉದಾಹರಣೆಯಾಗಿಲ್ಲ?` + S(['a. ನೆಲವನ್ನು &nbsp; b. ನೆರವೇರಿ &nbsp; c. ನಾವೆಲ್ಲಾ &nbsp; d. ನೆಲೆವನೆ']) + PICK,
+  o:['a ಮಾತ್ರ','a ಮತ್ತು c','b ಮತ್ತು c','b ಮತ್ತು d'], a:[3],
+  e:`ನೆಲ + ಅನ್ನು = ನೆಲವನ್ನು (ವಕಾರಾಗಮ – ಸ್ವರ ಸಂಧಿ) · ನಾವು + ಎಲ್ಲಾ = ನಾವೆಲ್ಲಾ (ಲೋಪ – ಸ್ವರ ಸಂಧಿ). ನೆಲೆ + ಮನೆ = ನೆಲೆವನೆ (ಮ→ವ, ಆದೇಶ – ವ್ಯಂಜನ ಸಂಧಿ). a, c ಸ್ವರ ಸಂಧಿಗಳಾದ್ದರಿಂದ ಉತ್ತರ b ಮತ್ತು d.<br>ಕನ್ನಡ ಸಂಧಿ: ಲೋಪ, ಆಗಮ (ಸ್ವರ) · ಆದೇಶ (ವ್ಯಂಜನ).` },
+
+{ q:`ಈ ಕೆಳಗಿನವುಗಳನ್ನು ಹೊಂದಿಸಿ ಬರೆಯಿರಿ.` + L(['a. ಅವನೂರು','b. ಮನೆಯನ್ನು','c. ಎಳೆಗರು','d. ಒಳಬಕ್ಕಲು'],['i. ಆಗಮ ಸಂಧಿ','ii. ಪ್ರಕೃತಿಭಾವ','iii. ಲೋಪ ಸಂಧಿ','iv. ಆದೇಶ ಸಂಧಿ']) + PICK,
+  o:['a-i, b-ii, c-iii, d-iv','a-i, b-ii, c-iv, d-iii','a-iii, b-i, c-iv, d-ii','a-iii, b-i, c-ii, d-iv'], a:[2],
+  e:`ಅವನ + ಊರು (ಅ ಲೋಪ) · ಮನೆ + ಅನ್ನು (ಯ ಆಗಮ) · ಎಳೆ + ಕರು (ಕ→ಗ ಆದೇಶ) · ಒಳಬಕ್ಕಲು – ಬದಲಾವಣೆ ಇಲ್ಲ (ಪ್ರಕೃತಿಭಾವ).<br>ಆಗಮ = ಸೇರಿಸುವುದು · ಆದೇಶ = ಬದಲಾಯಿಸುವುದು. ಇ ಈ ಎ ಏ ಐ ನಂತರ ಯ; ಅ ಉ ಊ ಋ ಒ ನಂತರ ವ.` },
+
+{ q:`ಈ ಕೆಳಗಿನವುಗಳನ್ನು ಹೊಂದಿಸಿ ಬರೆಯಿರಿ.` + L(['a. ರೂಢನಾಮ','b. ಅಂಕಿತನಾಮ','c. ಅನ್ವರ್ಥನಾಮ','d. ಭಾವನಾಮ'],['i. ಪಂಡಿತ','ii. ಹಾವು','iii. ಹಸ್ತಿನಾಪುರ','iv. ಬಿಳುಪು']) + PICK,
+  o:['a-iii, b-i, c-iv, d-ii','a-ii, b-iii, c-i, d-iv','a-ii, b-iv, c-iii, d-i','a-i, b-iii, c-ii, d-iv'], a:[1],
+  e:`ರೂಢನಾಮ = ಸಾಮಾನ್ಯ ಹೆಸರು (ಹಾವು, ಮರ) · ಅಂಕಿತನಾಮ = ನಿರ್ದಿಷ್ಟ ಹೆಸರು (ಹಸ್ತಿನಾಪುರ, ಮೈಸೂರು) · ಅನ್ವರ್ಥನಾಮ = ಗುಣ/ಕೆಲಸದ ಹೆಸರು (ಪಂಡಿತ, ವೈದ್ಯ) · ಭಾವನಾಮ = ಗುಣ (ಬಿಳುಪು, ಸಿಹಿ).` },
+
+{ q:`<b>ಹೇಳಿಕೆ 1:</b> ದಿಕ್ಕುಗಳ ಹೆಸರನ್ನು ಸೂಚಿಸುವ ಶಬ್ದಗಳೆಲ್ಲ ದಿಗ್ವಾಚಕಗಳು.<br><b>ಹೇಳಿಕೆ 2:</b> ಆಚೆ, ಈಚೆ – ಇವು ದಿಗ್ವಾಚಕಗಳಿಗೆ ಉದಾಹರಣೆಗಳಲ್ಲ.<br>ಈ ಮೇಲಿನ ಹೇಳಿಕೆಗಳನ್ನು ಆಧರಿಸಿ ಕೊಟ್ಟಿರುವ ಆಯ್ಕೆಗಳಲ್ಲಿ ಸರಿ ಉತ್ತರವನ್ನು ಗುರುತಿಸಿ.`,
+  o:['ಹೇಳಿಕೆ 1 ಮತ್ತು ಹೇಳಿಕೆ 2 ಈ ಎರಡೂ ತಪ್ಪು','ಹೇಳಿಕೆ 1 ಮತ್ತು ಹೇಳಿಕೆ 2 ಈ ಎರಡೂ ಸರಿ','ಹೇಳಿಕೆ 1 ಸರಿ, ಹೇಳಿಕೆ 2 ತಪ್ಪು','ಹೇಳಿಕೆ 1 ತಪ್ಪು, ಹೇಳಿಕೆ 2 ಸರಿ'], a:[2],
+  e:`ಆಚೆ, ಈಚೆ <b>ದಿಗ್ವಾಚಕಗಳೇ</b>. ಆದ್ದರಿಂದ ಹೇಳಿಕೆ 2 ತಪ್ಪು.<br>ದಿಗ್ವಾಚಕ: ಪೂರ್ವ, ಪಶ್ಚಿಮ, ಉತ್ತರ, ದಕ್ಷಿಣ, ಮೇಲೆ, ಕೆಳಗೆ, ಮುಂದೆ, ಹಿಂದೆ, ಎಡ, ಬಲ, ಆಚೆ, ಈಚೆ.` },
+
+{ q:`ಕೃತಿ ಮತ್ತು ಲೇಖಕರ ಸರಿಯಾದ ಹೊಂದಾಣಿಕೆಯನ್ನು ಗುರುತಿಸಿ.` + S(['a. ಎದೆಯ ಹಣತೆ – ಬಾನು ಮುಷ್ತಾಕ್','b. ಅಕ್ಕು – ವೈದೇಹಿ','c. ವಾಣಿಯ ಸಮಸ್ಯೆ – ಕೊಡಗಿನ ಗೌರಮ್ಮ','d. ಮುಳ್ಳುಗಳು – ಸಾರಾ ಅಬೂಬಕರ್']) + PICK,
+  o:['a ಮತ್ತು b','a, b ಮತ್ತು c','b, c ಮತ್ತು d','c, d ಮತ್ತು a'], a:[1],
+  e:`a, b, c ಸರಿ. d ತಪ್ಪು – ಸಾರಾ ಅಬೂಬಕರ್ ಅವರ ಪ್ರಸಿದ್ಧ ಕಾದಂಬರಿ <b>ಚಂದ್ರಗಿರಿಯ ತೀರದಲ್ಲಿ</b>.<br>ಬಾನು ಮುಷ್ತಾಕ್ – <i>Heart Lamp</i> ಕೃತಿಗೆ <b>ಅಂತಾರಾಷ್ಟ್ರೀಯ ಬುಕರ್ ಪ್ರಶಸ್ತಿ 2025</b> (ಅನುವಾದ: ದೀಪಾ ಭಸ್ತಿ) · ವೈದೇಹಿ – ಕೇಂದ್ರ ಸಾಹಿತ್ಯ ಅಕಾಡೆಮಿ 2009 (ಕ್ರೌಂಚ ಪಕ್ಷಿಗಳು) · ಕೊಡಗಿನ ಗೌರಮ್ಮ – ಕಂಬನಿ, ಚಿಗುರು.` },
+
+{ q:`ಈ ಕೆಳಗೆ ನೀಡಲಾಗಿರುವ ವಾಕ್ಯಕ್ಕೆ ಸರಿಯಾದ ಗ್ರಾಂಥಿಕ ರೂಪ ಗುರುತಿಸಿ.<div style="margin:8px 0;padding:6px 10px;background:var(--soft);border-radius:6px">ಒಕ್ಕಡೆ ಕುಂತು ಹತ್ತಾರು ಯಮ್ಮ ತಲೆಗೆ ಸೆರಗು ಸುತ್ತಿಕೊಂಡು ಜಲ್ಲಿ ಕಲ್ಲು ಚಚ್ಚುತಿರುವರು.</div>`,
+  o:['ಒಂದು ಕಡೆ ಕುಳಿತು ಹತ್ತಾರು ಯಮ್ಮರು ತಲೆಗೆ ಸೆರಗು ಸುತ್ತಿಕೊಂಡು ಜಲ್ಲಿಕಲ್ಲು ಚಚ್ಚುತಿರುವರು','ಒರೆಯಾಗಿ ಕುಳಿತು ಹತ್ತಾರು ಹೆಣ್ಣುಮಕ್ಕಳು ತಲೆಗೆ ಸೆರಗು ಸುತ್ತಿ ಜಲ್ಲಿಕಲ್ಲು ಚಚ್ಚುತ್ತಿದ್ದಾರೆ','ಒರೆಯಾಗಿ ಕುಳಿತು ಯಮ್ಮರು ತಲೆಗೆ ಸೆರಗು ಹಾಕಿಕೊಂಡು ಜಲ್ಲಿಕಲ್ಲು ಚಚ್ಚುತ್ತಿದ್ದಾರೆ','ಒಂದು ಕಡೆ ಕುಳಿತು ಹತ್ತಾರು ಹೆಣ್ಣುಮಕ್ಕಳು ತಲೆಗೆ ಸೆರಗು ಸುತ್ತಿಕೊಂಡು ಜಲ್ಲಿಕಲ್ಲು ಚಚ್ಚುತ್ತಿರುವುದು'], a:[3],
+  e:`ಒಕ್ಕಡೆ → ಒಂದು ಕಡೆ · ಕುಂತು → ಕುಳಿತು · ಯಮ್ಮ → ಹೆಣ್ಣುಮಕ್ಕಳು · ಚಚ್ಚುತಿರುವರು → ಚಚ್ಚುತ್ತಿರುವುದು. ಪ್ರತಿ ಆಡುಮಾತಿನ ಪದವನ್ನು ಬದಲಿಸಬೇಕು, ಅರ್ಥ ಬದಲಾಗಬಾರದು. (1) ರಲ್ಲಿ ಯಮ್ಮರು ಉಳಿದಿದೆ; (2), (3) ಅರ್ಥ ಬದಲಿಸುತ್ತವೆ.` },
+
+{ q:`ಈ ಕೆಳಗೆ ನೀಡಲಾದ ನುಡಿಗಟ್ಟಿಗೆ ಕೊಟ್ಟಿರುವ ನಾಲ್ಕು ಪದಗಳಲ್ಲಿ ಸರಿಯಾದ ಅರ್ಥವನ್ನು ಗುರುತಿಸಿ.<div style="margin:8px 0"><b>"ಹೊಟ್ಟೆ ತಾಳ ಹಾಕು"</b></div>`,
+  o:['ಹಸಿವು ಮಾಯವಾಗು','ಹಸಿವಿಲ್ಲದಿರುವಿಕೆ','ಹುಟ್ಟಿಸಿದು','ಹಸಿವೆಯಾಗು'], a:[3],
+  note:'ಮೂಲ ಪತ್ರಿಕೆಯಲ್ಲಿ ನುಡಿಗಟ್ಟು ಮುದ್ರಣವಾಗಿರಲಿಲ್ಲ; ಆಯ್ಕೆಗಳಿಗೆ ಹೊಂದುವ ಸಾಮಾನ್ಯ ನುಡಿಗಟ್ಟನ್ನು ಸೇರಿಸಲಾಗಿದೆ.',
+  e:`ಹೊಟ್ಟೆ ತಾಳ ಹಾಕು = ತುಂಬಾ <b>ಹಸಿವಾಗು</b>. ಇದೇ ಅರ್ಥ: ಹೊಟ್ಟೆಯಲ್ಲಿ ಇಲಿ ಓಡಾಡು.<br>ಇತರ ನುಡಿಗಟ್ಟು: ಕೈ ಕೊಡು = ಮೋಸ ಮಾಡು · ಕಾಲು ಕೀಳು = ಓಡಿಹೋಗು · ಗಾಳಿ ಗೋಪುರ = ಆಗದ ಕನಸು.` },
+
+{ q:`ಇವುಗಳಲ್ಲಿ ಸರಿಯಾದ ಅರ್ಥ ಬರುವ ಜೋಡಿ/ಜೋಡಿಗಳನ್ನು ಗುರುತಿಸಿ.` + S(['a. ಕೊರಳಿಗೆ ಬರು – ಪ್ರಾಣಾಪಾಯ ಒದಗು','b. ನೆಲ ಕಾಣದು – ಕಣ್ಣು ಕಾಣದು','c. ಪಾಷಾಣ ಹೃದಯ – ಕಠಿಣ ಮನಸ್ಸು','d. ತಿರುಕನ ಕನಸು – ಭಿಕ್ಷುಕನ ಕನಸು']) + PICK,
+  o:['a ಮತ್ತು d','a ಮತ್ತು b','b ಮತ್ತು c','a ಮತ್ತು c'], a:[3],
+  e:`a, c ಸರಿ. b: ನೆಲ ಕಾಣದು = ಅಹಂಕಾರ/ಅತಿ ಸಂತೋಷ (ಕುರುಡುತನವಲ್ಲ). d: ತಿರುಕನ ಕನಸು = <b>ಕೈಗೂಡದ ಹಗಲುಗನಸು</b> (ಮುಪ್ಪಿನ ಷಡಕ್ಷರಿಯ ಪದ್ಯ) – "ಭಿಕ್ಷುಕನ ಕನಸು" ಕೇವಲ ಪದಶಃ ಅನುವಾದ.<br>Trap: ನುಡಿಗಟ್ಟಿನ ಪದಶಃ ಅರ್ಥವೇ ಹೆಚ್ಚಾಗಿ ತಪ್ಪು ಆಯ್ಕೆ.` },
+
+{ q:`ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಸರಿಯಾಗಿ ಹೊಂದಾಣಿಕೆಯಾಗುವ ಸಮಾನಾರ್ಥಕ ಜೋಡಿ/ಜೋಡಿಗಳನ್ನು ಗುರುತಿಸಿ.` + S(['a. ನೆನೆ, ಒದ್ದೆ, ಧ್ಯಾನಿಸು, ಧ್ಯಾನಿಸು','b. ಅಂಬುಜ, ಕಮಲ, ಬ್ರಹ್ಮ, ಶಂಖ','c. ಅಹಾ, ಸರ್ಪ, ರಾಹು, ಅಗ್ನಿ','d. ಮಕರ, ಮೊಸಳೆ, ಮೀನು, ನಾಯಿ']) + PICK,
+  o:['a ಮತ್ತು c','b ಮತ್ತು d','a ಮತ್ತು b','c ಮತ್ತು d'], a:[0,1,2,3], grace:true,
+  note:'KEA ಈ ಪ್ರಶ್ನೆಗೆ ಗ್ರೇಸ್ ಅಂಕ ನೀಡಿದೆ – ಎಲ್ಲರಿಗೂ +1.',
+  e:`ಈ ಪ್ರಶ್ನೆ ಸಮಾನಾರ್ಥಕ ಮತ್ತು <b>ನಾನಾರ್ಥ</b>ವನ್ನು ಬೆರೆಸಿದ್ದರಿಂದ ಗ್ರೇಸ್ ಅಂಕ ನೀಡಲಾಗಿದೆ.<br>ನೆನೆ = ಒದ್ದೆಯಾಗು, ನೆನಪಿಸಿಕೊ · ಅಂಬುಜ = ಕಮಲ, ಶಂಖ, ಬ್ರಹ್ಮ · ಮಕರ = ಮೊಸಳೆ, ಮೀನು · ಅಹಿ = ಸರ್ಪ.` },
+
+{ q:`'ಅಣುಗನ್', 'ನಿಡುಮೂಗನ್', 'ಅಲರ್ಗಣ್ಣನ್', ಇವು ಯಾವ ಲಿಂಗಕ್ಕೆ ಉದಾಹರಣೆಗಳಾಗಿವೆ?`,
+  o:['ಸ್ತ್ರೀಲಿಂಗ','ಪುಲ್ಲಿಂಗ','ನಪುಂಸಕಲಿಂಗ','ನಿತ್ಯನಪುಂಸಕಲಿಂಗ'], a:[1],
+  e:`ಮೂರೂ ಪದಗಳು ಹಳಗನ್ನಡದ <b>–ಅನ್</b> (ಅವನ್) ಪ್ರತ್ಯಯದಲ್ಲಿ ಕೊನೆಗೊಳ್ಳುತ್ತವೆ → ಪುಲ್ಲಿಂಗ. ಅಣುಗ = ಮಗ · ನಿಡುಮೂಗ = ಉದ್ದ ಮೂಗಿನವನು · ಅಲರ್ಗಣ್ಣ = ಹೂವಿನಂತಹ ಕಣ್ಣಿನವನು.<br>–ಅನ್ = ಪುಲ್ಲಿಂಗ · –ಅಳ್ = ಸ್ತ್ರೀಲಿಂಗ · –ಅದು = ನಪುಂಸಕ.` },
+
+{ q:`'ದುರ್ಬುದ್ಧಿ ಹುಟ್ಟುವುದು <u>ಕೇಡಿಗೆ</u>' ಈ ವಾಕ್ಯದಲ್ಲಿ ಗೆರೆ ಎಳೆದ ಪದದ ವಿಭಕ್ತಿಯನ್ನು ಗುರುತಿಸಿ.`,
+  o:['ತೃತೀಯಾ','ಪಂಚಮಿ','ಚತುರ್ಥಿ','ಪ್ರಥಮಾ'], a:[2],
+  e:`ಕೇಡಿ<b>ಗೆ</b> → "ಗೆ" ಪ್ರತ್ಯಯ → <b>ಚತುರ್ಥೀ</b>.<br>ಪ್ರಥಮಾ ಉ · ದ್ವಿತೀಯಾ ಅನ್ನು · ತೃತೀಯಾ ಇಂದ · ಚತುರ್ಥೀ ಗೆ/ಇಗೆ/ಕ್ಕೆ · ಪಂಚಮೀ ದೆಸೆಯಿಂದ · ಷಷ್ಠೀ ಅ · ಸಪ್ತಮೀ ಅಲ್ಲಿ · ಸಂಬೋಧನಾ ಆ/ಏ.` },
+
+{ q:`'ಉಪಮಾನ, ಉಪಮೇಯ ವಸ್ತುಗಳನ್ನು', 'ಒಂದರಂತೆ ಮತ್ತೊಂದು ಇದೆ' ಎಂದು ಅವುಗಳ ಹೋಲಿಕೆ ಕಾಣುವಂತೆ ವರ್ಣಿಸದೆ, 'ಒಂದು ಮತ್ತೊಂದೆಯೇ' ಎಂದು ವರ್ಣಿಸುವ ಅಲಂಕಾರ ಯಾವುದು?`,
+  o:['ಯಮಕಾಲಂಕಾರ','ರೂಪಕಾಲಂಕಾರ','ಉಪಮಾಲಂಕಾರ','ದೀಪಕಾಲಂಕಾರ'], a:[1],
+  e:`ಉಪಮಾ = "<b>ಅಂತೆ</b>" (ಮುಖ ಚಂದ್ರನಂತೆ ಇದೆ) · ರೂಪಕ = "<b>ಅದೇ</b>" (ಮುಖವೇ ಚಂದ್ರ / ಮುಖಚಂದ್ರ).<br>ಉಪಮೇಯ = ವರ್ಣಿಸುವ ವಸ್ತು (ಮುಖ) · ಉಪಮಾನ = ಹೋಲಿಸುವ ವಸ್ತು (ಚಂದ್ರ).` },
+
+{ q:`ಈ ಕೆಳಗೆ ಕೊಟ್ಟಿರುವ ಅಲಂಕಾರಗಳಿಗೆ ಹೊಂದುವ ಉದಾಹರಣೆಗಳನ್ನು ಹೊಂದಿಸಿ ಸರಿಯಾದುದನ್ನು ಗುರುತಿಸಿ.` + L(['a. ಅತಿಶಯೋಕ್ತಿ','b. ದೃಷ್ಟಾಂತಾಲಂಕಾರ','c. ರೂಪಕಾಲಂಕಾರ','d. ಉಪಮಾಲಂಕಾರ'],['i. ಅಟ್ಟ ಮೇಲೆ ಒಲೆ ಉರಿಯಿತು ಕೆಟ್ಟ ಮೇಲೆ ಬುದ್ಧಿ ಬಂತು','ii. ಆ ಗಿಡಗಳು ಮುಗಿಲು ಮುದ್ದಿಡುತ್ತಿವೆ','iii. ಕುಡಿಹುಬ್ಬು ಬೇವಿನ ಎಸಳಂಗ','iv. ನಿನ್ನ ತಾವರೆಗಣ್ಣು ಮನ ಸೆಳೆಯಿತು']) + PICK,
+  o:['a-iii, b-iv, c-ii, d-i','a-ii, b-i, c-iv, d-iii','a-ii, b-iv, c-i, d-iii','a-i, b-ii, c-iii, d-iv'], a:[1],
+  e:`ಗಿಡ ಮುಗಿಲಿಗೆ ಮುತ್ತಿಡುವುದು → ಅತಿಶಯೋಕ್ತಿ · ಎರಡು ವಾಕ್ಯ, ಒಂದು ಇನ್ನೊಂದಕ್ಕೆ ಉದಾಹರಣೆ → ದೃಷ್ಟಾಂತ · ತಾವರೆಗಣ್ಣು (ಕಣ್ಣೇ ತಾವರೆ) → ರೂಪಕ · ಎಸಳ<b>ಂಗ</b> (ಅಂತೆ) → ಉಪಮಾ.` },
+
+{ q:`ಕನ್ನಡ – ಇಂಗ್ಲಿಷ್ ಅಂಕಿಗಳ ಸರಿಯಾದ ಹೊಂದಾಣಿಕೆಯನ್ನು ಗುರುತಿಸಿ.` + L(['a. ೧೯೨೩','b. ೧೬೩೨','c. ೧೯೬೩','d. ೧೯೨೬'],['i. 1632','ii. 1926','iii. 1923','iv. 1963']) + PICK,
+  o:['a-i, b-ii, c-iii, d-iv','a-iii, b-i, c-iv, d-ii','a-iii, b-iv, c-i, d-ii','a-ii, b-v, c-i, d-iii'], a:[1],
+  e:`೦ ೧ ೨ ೩ ೪ ೫ ೬ ೭ ೮ ೯ = 0 1 2 3 4 5 6 7 8 9. ೧೯೨೩ = 1923, ೧೬೩೨ = 1632, ೧೯೬೩ = 1963, ೧೯೨೬ = 1926.<br>ಗೊಂದಲದ ಜೋಡಿಗಳು: ೨ (2) – ೩ (3), ೬ (6) – ೭ (7).` },
+
+{ q:`'ಆದಿಪುರಾಣ ಪಂಪನ <u>ಹಳಗನ್ನಡ</u> ಕಾವ್ಯಗಳಲ್ಲಿ ಒಂದಾಗಿದೆ' – ಅಡಿಗೆರೆ ಹಾಕಿರುವ ಸಂಧಿಪದದ ಸರಿಯಾದ ಬಿಡಿಸುವ ಕ್ರಮವನ್ನು ಗುರುತಿಸಿ.`,
+  o:['ಹಳೆಯ + ಕನ್ನಡ','ಹಳ + ಕನ್ನಡ','ಹಳೆ + ಕನ್ನಡ','ಹಳೆಯ + ಕನ್ನಡ'], a:[2],
+  e:`ಹಳೆ + ಕನ್ನಡ = ಹಳಗನ್ನಡ (ಕ→ಗ, <b>ಆದೇಶ ಸಂಧಿ</b>) – ಹೊಸ + ಕನ್ನಡ = ಹೊಸಗನ್ನಡ ಇದ್ದಂತೆ.<br>ಪಂಪ = ಆದಿಕವಿ · ಕೃತಿಗಳು: ಆದಿಪುರಾಣ, ವಿಕ್ರಮಾರ್ಜುನ ವಿಜಯ · ರತ್ನತ್ರಯರು: ಪಂಪ, ಪೊನ್ನ, ರನ್ನ.` },
+
+{ q:`ನೀವು ವಾಸಿಸುವ ಪ್ರದೇಶದಲ್ಲಿ ಒಳಚರಂಡಿಯ ಸಮಸ್ಯೆಯನ್ನು ಸರಿಪಡಿಸುವಂತೆ ಮಹಾನಗರ ಪಾಲಿಕೆಯ ಮಹಾಪೌರರಿಗೆ ಬರೆಯುವ ಪತ್ರದ ವಿಧ ಯಾವುದು?`,
+  o:['ಔಪಚಾರಿಕ ಪತ್ರ','ಅನೌಪಚಾರಿಕ ಪತ್ರ','ವೈಯುಕ್ತಿಕ ಪತ್ರ','ಖಾಸಗಿ ಪತ್ರ'], a:[0],
+  e:`ಅಧಿಕಾರಿಗಳಿಗೆ / ಕಚೇರಿಗಳಿಗೆ ಬರೆಯುವ ಪತ್ರ → <b>ಔಪಚಾರಿಕ</b>. ಕುಟುಂಬ / ಸ್ನೇಹಿತರಿಗೆ → ಅನೌಪಚಾರಿಕ.<br>ಔಪಚಾರಿಕ ಪತ್ರದ ಕ್ರಮ: ಇಂದ → ಗೆ → ವಿಷಯ → ಮಾನ್ಯರೇ → ವಿಷಯ ವಿವರ → ಇಂತಿ ತಮ್ಮ ವಿಶ್ವಾಸಿ.` },
+
+{ q:`ಕೆಳಗೆ ನೀಡಿರುವ ವಿರುದ್ಧ ಪದಗಳಲ್ಲಿ ತಪ್ಪಾದುದನ್ನು ಗುರುತಿಸಿ.`,
+  o:['ಜಾತ x ಅಜಾತ','ಲಂಘನ x ಸುಲಂಘನ','ಆವರ್ತ x ಅನಾವರ್ತ','ಲೇಪ x ವಿಲೇಪ'], a:[1],
+  e:`"ಸು" = ಒಳ್ಳೆಯ (ಸುಗುಣ). ಸು ಸೇರಿಸಿದರೆ ವಿರುದ್ಧ ಪದ ಆಗುವುದಿಲ್ಲ.<br>ವಿರುದ್ಧ ಪದ ಉಪಸರ್ಗಗಳು: ಅ (ಜಾತ x ಅಜಾತ), ಅನ್ (ಆವರ್ತ x ಅನಾವರ್ತ), ನಿರ್ (ಭಯ x ನಿರ್ಭಯ), ಸು x ದುರ್ (ಸುಗುಣ x ದುರ್ಗುಣ).` },
+
+{ q:`ಮುಂದಿನ ಪದಗಳಲ್ಲಿ ಸರಿಯಾಗಿ ಹೊಂದಿಕೆಯಾಗದ ವಿರುದ್ಧ ಪದವನ್ನು ಗುರುತಿಸಿ.`,
+  o:['ಸಾವಕಾಶ x ತ್ವರಿತ','ಶೋಕ x ಅಶೋಕ','ರಿಪು x ಅರಿ','ಉದಯ x ಅಸ್ತ'], a:[2],
+  e:`ರಿಪು ಮತ್ತು ಅರಿ ಎರಡೂ = <b>ಶತ್ರು</b> – ಇವು ಸಮಾನಾರ್ಥಕ ಪದಗಳು, ವಿರುದ್ಧ ಪದಗಳಲ್ಲ.<br>Trap: ವಿರುದ್ಧ ಪದ ಪ್ರಶ್ನೆಯಲ್ಲಿ ಸಮಾನಾರ್ಥಕ ಜೋಡಿಯನ್ನು ಅಡಗಿಸುತ್ತಾರೆ.` },
+
+{ q:`ಅಲಮಾರು, ಸಾಬೂನು ಈ ಪದಗಳು ಕನ್ನಡಕ್ಕೆ ಯಾವ ಭಾಷೆಯಿಂದ ಬಂದವು?`,
+  o:['ಸಂಸ್ಕೃತ','ಇಂಗ್ಲಿಷ್','ಪೋರ್ಚುಗೀಸ್','ಹಿಂದಿ'], a:[2],
+  e:`ಪೋರ್ಚುಗೀಸ್ ಪದಗಳು: ಅಲಮಾರು, ಸಾಬೂನು, ಮೇಜು, ಪಾದ್ರಿ, ಚಾವಿ, ಅನಾನಸ್, ಬಟಾಟೆ.<br>ಪರ್ಷಿಯನ್/ಅರಬ್ಬಿ: ಜಮೀನು, ವಕೀಲ, ಹಾಜರ್, ದಫ್ತರ್ · ಇಂಗ್ಲಿಷ್: ಬಸ್, ಸ್ಕೂಲು, ಟಿಕೆಟು.` }
+];
+
+const TOTAL_MIN = 40;
+const N = Q.length;
+let cur = 0, ans = Array(N).fill(null), status = Array(N).fill('nv'), left = TOTAL_MIN*60, tick = null, startT = 0;
+const $ = id => document.getElementById(id);
+
+function render() {
+  const q = Q[cur];
+  if (status[cur] === 'nv') status[cur] = 'na';
+  $('qnum').textContent = `ಪ್ರಶ್ನೆ ${cur+1} / ${N}`;
+  let h = `<div class="qtext">${q.q}</div>`;
+  if (q.note) h += `<div class="note">${q.note}</div>`;
+  q.o.forEach((t,i) => h += `<div class="opt ${ans[cur]===i?'sel':''}" data-i="${i}"><span class="n">${i+1}</span><span>${t}</span></div>`);
+  $('qbody').innerHTML = h;
+  document.querySelectorAll('.opt').forEach(el => el.onclick = () => { ans[cur] = +el.dataset.i; render(); });
+  $('prevBtn').disabled = cur === 0;
+  palette();
+}
+function palette() {
+  $('palette').innerHTML = Q.map((_,i) => {
+    let c = status[i]==='nv' ? '' : status[i]==='m' ? (ans[i]!==null?'am':'m') : (ans[i]!==null?'a':'na');
+    return `<button class="pb ${c} ${i===cur?'cur':''}" data-i="${i}">${i+1}</button>`;
+  }).join('');
+  document.querySelectorAll('.pb').forEach(b => b.onclick = () => { saveStatus(); cur = +b.dataset.i; render(); });
+}
+function saveStatus() { if (status[cur] !== 'm') status[cur] = ans[cur]!==null ? 'a' : 'na'; }
+function go(d) { if (cur + d >= 0 && cur + d < N) { cur += d; render(); } else render(); }
+
+$('startBtn').onclick = () => {
+  $('startScreen').classList.add('hidden'); $('examScreen').classList.remove('hidden'); $('timer').classList.remove('hidden');
+  startT = Date.now(); render(); tick = setInterval(timer, 1000); timer();
+};
+function timer() {
+  left = Math.max(0, TOTAL_MIN*60 - Math.floor((Date.now()-startT)/1000));
+  $('timer').textContent = `${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+  $('timer').classList.toggle('low', left <= 300);
+  if (left === 0) finish(true);
+}
+$('nextBtn').onclick = () => { status[cur] = ans[cur]!==null ? 'a' : 'na'; go(1); };
+$('markBtn').onclick = () => { status[cur] = 'm'; go(1); };
+$('prevBtn').onclick = () => { saveStatus(); go(-1); };
+$('clearBtn').onclick = () => { ans[cur] = null; if (status[cur] !== 'm') status[cur] = 'na'; render(); };
+$('submitBtn').onclick = () => {
+  const un = ans.filter(a => a===null).length;
+  if (confirm(`ಉತ್ತರಿಸದ ಪ್ರಶ್ನೆಗಳು: ${un}. ಪರೀಕ್ಷೆ ಸಲ್ಲಿಸಬೇಕೇ?\nUnanswered: ${un}. Submit the test?`)) finish(false);
+};
+
+function finish(auto) {
+  clearInterval(tick);
+  if (auto) alert('ಸಮಯ ಮುಗಿಯಿತು! Time is up – your test has been submitted.');
+  let c=0, w=0, u=0, score=0;
+  const res = Q.map((q,i) => {
+    if (q.grace) { score += 1; if (ans[i]===null) { u++; return 'g-skip'; } c++; return 'right'; }
+    if (ans[i]===null) { u++; return 'skip'; }
+    if (q.a.includes(ans[i])) { c++; score += 1; return 'right'; }
+    w++; score -= 0.25; return 'wrong';
+  });
+  const used = Math.min(TOTAL_MIN*60, Math.floor((Date.now()-startT)/1000));
+  $('examScreen').classList.add('hidden'); $('timer').classList.add('hidden'); $('resultScreen').classList.remove('hidden');
+  $('scoreBig').innerHTML = `${+score.toFixed(2)} <small>/ ${N}</small>`;
+  $('sC').textContent = c; $('sW').textContent = w; $('sU').textContent = u;
+  $('sT').textContent = `${Math.floor(used/60)}m ${used%60}s`;
+  review(res, 'all');
+  document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on')); b.classList.add('on'); review(res, b.dataset.f);
+  });
+  window.scrollTo(0,0);
+}
+function review(res, f) {
+  let h = '';
+  Q.forEach((q,i) => {
+    const r = res[i];
+    const k = r==='g-skip' ? 'skip' : r;
+    if (f !== 'all' && f !== k) return;
+    const tag = q.grace ? `<span class="tag" style="background:#d08a00">ಗ್ರೇಸ್ +1</span>`
+      : r==='right' ? `<span class="tag" style="background:var(--ans)">ಸರಿ +1</span>`
+      : r==='wrong' ? `<span class="tag" style="background:var(--notans)">ತಪ್ಪು −0.25</span>`
+      : `<span class="tag" style="background:#8a94a6">ಉತ್ತರಿಸಿಲ್ಲ 0</span>`;
+    h += `<div class="card rq"><div class="qhead"><b>ಪ್ರಶ್ನೆ ${i+1}${tag}</b></div><div class="qtext">${q.q}</div>`;
+    if (q.note) h += `<div class="note">${q.note}</div>`;
+    q.o.forEach((t,j) => {
+      const isAns = !q.grace && q.a.includes(j), isMine = ans[i]===j;
+      const cls = isAns ? 'right' : (isMine ? 'wrong' : '');
+      h += `<div class="ropt ${cls}">(${j+1}) ${t}${isAns?' ✅':''}${isMine?' <b>← ನಿಮ್ಮ ಉತ್ತರ</b>':''}</div>`;
+    });
+    h += `<div class="exp"><b>ವಿವರಣೆ:</b> ${q.e}</div></div>`;
+  });
+  $('review').innerHTML = h || `<div class="card">ಈ ವಿಭಾಗದಲ್ಲಿ ಯಾವುದೇ ಪ್ರಶ್ನೆ ಇಲ್ಲ. No questions here.</div>`;
+}
+$('retryBtn').onclick = () => location.reload();
+window.addEventListener('beforeunload', e => { if (!$('examScreen').classList.contains('hidden')) { e.preventDefault(); e.returnValue=''; } });
+</script>
+</body>
+</html>
